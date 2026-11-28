@@ -21,29 +21,40 @@ export class EroareApi extends Error {
   }
 }
 
-async function cerere(cale, { metoda = 'GET', corp } = {}) {
+// fisier: true => raspunsul este un fisier (de exemplu PDF), nu JSON
+async function cerere(cale, { metoda = 'GET', corp, fisier = false } = {}) {
   const antete = {};
   const token = tokenStocat.citeste();
   if (token) antete.Authorization = `Bearer ${token}`;
-  if (corp !== undefined) antete['Content-Type'] = 'application/json';
+  // Un FormData (fisiere) isi pune singur Content-Type-ul, cu separatorul dintre campuri
+  const esteFormular = corp instanceof FormData;
+  if (corp !== undefined && !esteFormular) antete['Content-Type'] = 'application/json';
 
   let raspuns;
   try {
     raspuns = await fetch(`/api${cale}`, {
       method: metoda,
       headers: antete,
-      body: corp !== undefined ? JSON.stringify(corp) : undefined,
+      body: esteFormular || corp === undefined ? corp : JSON.stringify(corp),
     });
   } catch {
     throw new EroareApi(0, 'Serverul nu răspunde. Verifică dacă API-ul este pornit.');
   }
 
+  if (raspuns.ok && fisier) return raspuns.blob();
   const date = await raspuns.json().catch(() => null);
 
   if (!raspuns.ok) {
     if (raspuns.status === 401 && token) laExpirareaSesiunii();
     throw new EroareApi(raspuns.status, date?.eroare || `Eroare ${raspuns.status}`);
   }
+  return date;
+}
+
+// Un singur fisier, in campul "fisier", asa cum il asteapta serverul
+function formular(fisier) {
+  const date = new FormData();
+  date.append('fisier', fisier);
   return date;
 }
 
@@ -68,6 +79,8 @@ export const api = {
   carte: (id) => cerere(`/carti/${id}`),
   categorii: () => cerere('/categorii'),
   autori: (cautare) => cerere(`/autori${interogare({ cautare })}`),
+  // PDF-ul cere token, deci nu se poate deschide printr-un simplu link: vine ca fisier (Blob)
+  pdf: (carteId) => cerere(`/carti/${carteId}/pdf`, { fisier: true }),
 
   // Imprumuturi
   imprumuta: (carteId) => cerere('/imprumuturi', { metoda: 'POST', corp: { carteId } }),
@@ -82,6 +95,9 @@ export const api = {
     modificaCarte: (id, date) => cerere(`/carti/${id}`, { metoda: 'PUT', corp: date }),
     schimbaStatus: (id, status) => cerere(`/carti/${id}/status`, { metoda: 'PATCH', corp: { status } }),
     stergeCarte: (id) => cerere(`/carti/${id}`, { metoda: 'DELETE' }),
+    incarcaCoperta: (id, fisier) => cerere(`/carti/${id}/coperta`, { metoda: 'POST', corp: formular(fisier) }),
+    incarcaPdf: (id, fisier) => cerere(`/carti/${id}/pdf`, { metoda: 'POST', corp: formular(fisier) }),
+    stergePdf: (id) => cerere(`/carti/${id}/pdf`, { metoda: 'DELETE' }),
 
     adaugaAutor: (date) => cerere('/autori', { metoda: 'POST', corp: date }),
     modificaAutor: (id, date) => cerere(`/autori/${id}`, { metoda: 'PUT', corp: date }),

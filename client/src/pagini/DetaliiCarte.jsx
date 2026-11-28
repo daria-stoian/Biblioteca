@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { api } from '../api.js';
 import { useAuth } from '../auth/useAuth.js';
 import Coperta from '../componente/Coperta.jsx';
+import ButonPdf from '../componente/ButonPdf.jsx';
 import { formatData, textStatus } from '../format.js';
 
 const stele = (nota) => '★'.repeat(nota) + '☆'.repeat(5 - nota);
@@ -63,6 +64,7 @@ export default function DetaliiCarte() {
             <dt>Categorie</dt><dd>{carte.categorie.numeCategorie}</dd>
             <dt>An publicare</dt><dd>{carte.anPublicare}</dd>
             <dt>Pagini</dt><dd>{carte.numarPagini}</dd>
+            <dt>Format</dt><dd>{carte.arePdf ? 'tipărit și PDF' : 'tipărit'}</dd>
             {carte.isbn && (<><dt>ISBN</dt><dd>{carte.isbn}</dd></>)}
             <dt>Recenzii</dt>
             <dd>
@@ -82,9 +84,12 @@ export default function DetaliiCarte() {
           )}
 
           {utilizator ? (
-            <button className="buton" onClick={imprumutaCartea} disabled={!carte.disponibila || seTrimite}>
-              {seTrimite ? 'Se împrumută…' : 'Împrumută pentru 14 zile'}
-            </button>
+            <div className="butoane-carte">
+              <button className="buton" onClick={imprumutaCartea} disabled={!carte.disponibila || seTrimite}>
+                {seTrimite ? 'Se împrumută…' : 'Împrumută pentru 14 zile'}
+              </button>
+              {carte.arePdf && <ButonPdf carteId={carte.id} laEroare={(text) => setMesaj({ tip: 'eroare', text })} />}
+            </div>
           ) : (
             <p>
               <Link to="/login" state={{ dinPagina: `/carti/${carte.id}` }}>Autentifică-te</Link> pentru a împrumuta
