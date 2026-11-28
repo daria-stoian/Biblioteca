@@ -30,12 +30,18 @@ export function statusEfectiv(imprumut, acum = new Date()) {
   return imprumut.status; // Activ sau Prelungit
 }
 
+// Numele fisierului PDF nu ajunge la client, doar faptul ca exista (RF-13)
+function faraNumeFisier({ fisierPdf, ...carte }) {
+  return fisierPdf === undefined ? carte : { ...carte, arePdf: Boolean(fisierPdf) };
+}
+
 // Informatii utile pentru afisare, adaugate la fiecare imprumut trimis clientului
 export function descrieImprumut(imprumut, acum = new Date()) {
   const status = statusEfectiv(imprumut, acum);
   const deschis = status !== 'Returnat';
   return {
     ...imprumut,
+    ...(imprumut.carte && { carte: faraNumeFisier(imprumut.carte) }),
     taxaPenalizare: Number(imprumut.taxaPenalizare),
     status,
     zileIntarziere: deschis ? zileIntarziere(imprumut.dataScadenta, acum) : 0,

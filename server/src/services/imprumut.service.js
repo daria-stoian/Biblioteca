@@ -17,6 +17,7 @@ const cuCarte = {
       id: true,
       titlu: true,
       imagineCoperta: true,
+      fisierPdf: true,
       autor: { select: { numeAutor: true } },
     },
   },

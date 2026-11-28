@@ -37,3 +37,26 @@ export async function sterge(req, res) {
   await carteService.stergeCarte(citesteId(req.params.id, 'cărții'));
   res.status(204).end();
 }
+
+// Fisiere: coperta si PDF
+export async function incarcaCoperta(req, res) {
+  res.json(await carteService.seteazaCoperta(citesteId(req.params.id, 'cărții'), req.file));
+}
+
+export async function incarcaPdf(req, res) {
+  res.json(await carteService.seteazaPdf(citesteId(req.params.id, 'cărții'), req.file));
+}
+
+export async function stergePdf(req, res) {
+  await carteService.stergePdf(citesteId(req.params.id, 'cărții'));
+  res.status(204).end();
+}
+
+// PDF-ul se deschide in browser (inline), nu se descarca automat
+export async function citestePdf(req, res) {
+  const { cale, titlu } = await carteService.pdfPentruCitire(citesteId(req.params.id, 'cărții'), req.utilizator);
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(titlu)}.pdf`);
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.sendFile(cale);
+}

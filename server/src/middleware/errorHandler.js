@@ -1,3 +1,4 @@
+import multer from 'multer';
 import { AppError } from '../utils/AppError.js';
 import { config } from '../config/env.js';
 
@@ -6,6 +7,15 @@ export function errorHandler(err, req, res, next) {
   // Erori asteptate (reguli, validare)
   if (err instanceof AppError) {
     return res.status(err.status).json({ eroare: err.message });
+  }
+
+  // Fisiere incarcate: prea mari sau trimise in alt camp decat "fisier"
+  if (err instanceof multer.MulterError) {
+    const mesaj =
+      err.code === 'LIMIT_FILE_SIZE'
+        ? 'Fișierul este prea mare (maximum 5 MB pentru copertă și 50 MB pentru PDF).'
+        : 'Fișierul trebuie trimis într-un singur câmp, numit „fisier”.';
+    return res.status(400).json({ eroare: mesaj });
   }
 
   // JSON invalid in corpul cererii
