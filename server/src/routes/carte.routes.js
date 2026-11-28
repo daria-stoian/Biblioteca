@@ -1,6 +1,19 @@
 import { Router } from 'express';
-import { lista, detalii, coperti, adauga, modifica, schimbaStatus, sterge } from '../controllers/carte.controller.js';
-import { doarAdministrator } from '../middleware/auth.js';
+import {
+  lista,
+  detalii,
+  coperti,
+  adauga,
+  modifica,
+  schimbaStatus,
+  sterge,
+  incarcaCoperta,
+  incarcaPdf,
+  stergePdf,
+  citestePdf,
+} from '../controllers/carte.controller.js';
+import { autentificare, doarAdministrator } from '../middleware/auth.js';
+import { primesteCoperta, primestePdf } from '../middleware/incarcare.js';
 
 const router = Router();
 
@@ -127,5 +140,81 @@ router.post('/', doarAdministrator, adauga);
 router.put('/:id', doarAdministrator, modifica);
 router.patch('/:id/status', doarAdministrator, schimbaStatus);
 router.delete('/:id', doarAdministrator, sterge);
+
+/**
+ * @openapi
+ * /carti/{id}/coperta:
+ *   post:
+ *     summary: Încarcă coperta unei cărți, PNG, JPG sau WEBP, maximum 5 MB (RF-18, administrator)
+ *     tags: [Administrare]
+ *     security: [{ bearerAuth: [] }]
+ *     parameters:
+ *       - { in: path, name: id, required: true, schema: { type: integer } }
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             required: [fisier]
+ *             properties:
+ *               fisier: { type: string, format: binary }
+ *     responses:
+ *       200: { description: Cartea, cu noua copertă }
+ *       400: { description: Lipsește fișierul, tip greșit sau fișier prea mare }
+ *       404: { description: Cartea nu există }
+ */
+router.post('/:id/coperta', doarAdministrator, primesteCoperta, incarcaCoperta);
+
+/**
+ * @openapi
+ * /carti/{id}/pdf:
+ *   post:
+ *     summary: Încarcă versiunea PDF a unei cărți, maximum 50 MB (RF-18, administrator)
+ *     tags: [Administrare]
+ *     security: [{ bearerAuth: [] }]
+ *     parameters:
+ *       - { in: path, name: id, required: true, schema: { type: integer } }
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             required: [fisier]
+ *             properties:
+ *               fisier: { type: string, format: binary }
+ *     responses:
+ *       200: { description: 'PDF-ul a fost salvat ({ "arePdf": true })' }
+ *       400: { description: Lipsește fișierul, nu este PDF sau este prea mare }
+ *       404: { description: Cartea nu există }
+ *   delete:
+ *     summary: Șterge versiunea PDF a unei cărți (administrator)
+ *     tags: [Administrare]
+ *     security: [{ bearerAuth: [] }]
+ *     parameters:
+ *       - { in: path, name: id, required: true, schema: { type: integer } }
+ *     responses:
+ *       204: { description: PDF șters }
+ *       404: { description: Cartea nu există }
+ *   get:
+ *     summary: Citește PDF-ul unei cărți, doar cu un împrumut activ al ei (RF-13)
+ *     tags: [Catalog]
+ *     security: [{ bearerAuth: [] }]
+ *     parameters:
+ *       - { in: path, name: id, required: true, schema: { type: integer } }
+ *     responses:
+ *       200:
+ *         description: Fișierul PDF
+ *         content:
+ *           application/pdf:
+ *             schema: { type: string, format: binary }
+ *       401: { description: Neautentificat }
+ *       403: { description: Cartea nu este împrumutată de utilizator }
+ *       404: { description: Cartea nu există sau nu are PDF }
+ */
+router.post('/:id/pdf', doarAdministrator, primestePdf, incarcaPdf);
+router.delete('/:id/pdf', doarAdministrator, stergePdf);
+router.get('/:id/pdf', autentificare, citestePdf);
 
 export default router;

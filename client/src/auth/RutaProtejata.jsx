@@ -4,10 +4,10 @@ import { tokenStocat } from '../api.js';
 import { useAuth } from './useAuth.js';
 
 export default function RutaProtejata({ children, rol }) {
-  const { utilizator, seIncarca } = useAuth();
+    const { utilizator, incarcare } = useAuth();
   const locatie = useLocation();
 
-  if (seIncarca) return <p className="secundar">Se încarcă…</p>;
+  if (incarcare) return <p className="secundar">Se încarcă…</p>;
   if (!utilizator && tokenStocat.citeste()) {
     return <div className="mesaj mesaj-eroare">Nu am putut verifica sesiunea. Verifică dacă serverul este pornit, apoi reîncarcă pagina.</div>;
   }

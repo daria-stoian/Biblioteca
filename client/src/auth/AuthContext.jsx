@@ -4,7 +4,7 @@ import { AuthContext } from './useAuth.js';
 
 export function AuthProvider({ children }) {
   const [utilizator, setUtilizator] = useState(null);
-  // Daca token-ul salvat mai e valid, seIncarca e true
+  // Daca token-ul salvat mai e valid, incarcare e true
   const [incarcare, setIncarcare] = useState(() => Boolean(tokenStocat.citeste()));
 
   const iesire = useCallback(() => {

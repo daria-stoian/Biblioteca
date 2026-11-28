@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api.js';
 import Coperta from '../componente/Coperta.jsx';
+import ButonPdf from '../componente/ButonPdf.jsx';
 import { formatData, formatLei, textStatus } from '../format.js';
 
 const MAX_IMPRUMUTURI = 5;
@@ -90,6 +91,13 @@ export default function ImprumuturileMele() {
 
       {i.status !== 'Returnat' && (
         <div className="actiuni">
+          {i.carte.arePdf && (
+            <ButonPdf
+              carteId={i.carte.id}
+              className="buton buton-secundar buton-mic"
+              laEroare={(text) => setMesaj({ tip: 'eroare', text })}
+            />
+          )}
           {i.poatePrelungi && (
             <button
               className="buton buton-secundar buton-mic"
