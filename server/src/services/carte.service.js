@@ -1,10 +1,10 @@
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../utils/AppError.js';
-import { readdir } from 'node:fs/promises';
+import { readdir, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { DOSAR_COPERTI_INCARCATE, DOSAR_PDF } from '../middleware/incarcare.js';
-import { continutValid, stergeFisier } from '../utils/fisiere.js';
+import { formatReal, stergeFisier } from '../utils/fisiere.js';
 import { raspunsPaginat } from '../utils/paginare.js';
 import { text, intreg, dinLista } from '../utils/validare.js';
 
@@ -160,10 +160,7 @@ export async function stergeCarte(id) {
   if (stearsa.fisierPdf) await stergeFisier(path.join(DOSAR_PDF, stearsa.fisierPdf));
 }
 
-// FISIERE: COPERTA SI PDF (RF-18, RF-13)
-
-// O coperta incarcata se sterge de pe disc cand nicio carte nu o mai foloseste.
-// Copertele din public/coperti fac parte din proiect si raman.
+// O coperta incarcata se sterge de pe disc cand nicio carte nu o mai foloseste
 async function stergeCopertaNefolosita(imagineCoperta) {
   if (!imagineCoperta) return;
   const cale = path.join(DOSAR_COPERTI_INCARCATE, path.basename(imagineCoperta));
@@ -171,29 +168,39 @@ async function stergeCopertaNefolosita(imagineCoperta) {
   if ((await prisma.carte.count({ where: { imagineCoperta } })) === 0) await stergeFisier(cale);
 }
 
-// Pasi comuni: fisierul exista, cartea exista, continutul corespunde tipului
-async function verificaFisierPrimit(id, fisier, { mesajLipsa, mesajInvalid }) {
+// Pasi comuni: fisierul exista, cartea exista, continutul este unul dintre formatele acceptate, intoarce cartea si numele final al fisierului
+async function verificaFisierPrimit(id, fisier, { formate, mesajLipsa, mesajInvalid }) {
   if (!fisier) throw new AppError(400, mesajLipsa);
   const carte = await prisma.carte.findUnique({ where: { id } });
   if (!carte) {
     await stergeFisier(fisier.path);
     throw new AppError(404, 'Cartea nu a fost găsită.');
   }
-  if (!(await continutValid(fisier.path, path.extname(fisier.filename)))) {
+  const format = await formatReal(fisier.path);
+  if (!formate.includes(format)) {
     await stergeFisier(fisier.path);
     throw new AppError(400, mesajInvalid);
   }
-  return carte;
+  // Extensia a venit din tipul declarat de browser, care se ia dupa numele fisierului.
+  // O imagine WEBP salvata cu numele .jpg primeste aici extensia ei reala.
+  let nume = fisier.filename;
+  if (path.extname(nume) !== format) {
+    nume = path.basename(nume, path.extname(nume)) + format;
+    await rename(fisier.path, path.join(path.dirname(fisier.path), nume));
+  }
+  return { carte, nume };
 }
 
 export async function seteazaCoperta(id, fisier) {
-  const carte = await verificaFisierPrimit(id, fisier, {
+  const { carte, nume } = await verificaFisierPrimit(id, fisier, {
+    formate: ['.png', '.jpg', '.webp'],
     mesajLipsa: 'Alege o imagine pentru copertă.',
-    mesajInvalid: 'Fișierul trimis nu este o imagine validă.',
+    mesajInvalid:
+      'Fișierul nu este o imagine PNG, JPG sau WEBP. Dacă vine de pe internet, poate fi în alt format (de exemplu AVIF): deschide-l în Paint și salvează-l ca PNG.',
   });
   const actualizata = await prisma.carte.update({
     where: { id },
-    data: { imagineCoperta: `/coperti/${fisier.filename}` },
+    data: { imagineCoperta: `/coperti/${nume}` },
     select: campuriLista,
   });
   await stergeCopertaNefolosita(carte.imagineCoperta);
@@ -201,11 +208,12 @@ export async function seteazaCoperta(id, fisier) {
 }
 
 export async function seteazaPdf(id, fisier) {
-  const carte = await verificaFisierPrimit(id, fisier, {
+  const { carte, nume } = await verificaFisierPrimit(id, fisier, {
+    formate: ['.pdf'],
     mesajLipsa: 'Alege un fișier PDF.',
     mesajInvalid: 'Fișierul trimis nu este un PDF valid.',
   });
-  await prisma.carte.update({ where: { id }, data: { fisierPdf: fisier.filename } });
+  await prisma.carte.update({ where: { id }, data: { fisierPdf: nume } });
   if (carte.fisierPdf) await stergeFisier(path.join(DOSAR_PDF, carte.fisierPdf));
   return { arePdf: true };
 }
@@ -218,7 +226,7 @@ export async function stergePdf(id) {
   await stergeFisier(path.join(DOSAR_PDF, carte.fisierPdf));
 }
 
-// RF-13: PDF-ul il poate citi doar cine are cartea imprumutata acum (si administratorul)
+// PDF-ul il poate citi doar cine are cartea imprumutata acum (si administratorul)
 export async function pdfPentruCitire(id, utilizator) {
   const carte = await prisma.carte.findUnique({ where: { id }, select: { titlu: true, fisierPdf: true } });
   if (!carte) throw new AppError(404, 'Cartea nu a fost găsită.');
