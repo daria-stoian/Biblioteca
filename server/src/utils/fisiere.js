@@ -9,11 +9,11 @@ const SEMNATURI = {
   '.pdf': (b) => b.toString('latin1', 0, 5) === '%PDF-',
 };
 
-export async function continutValid(cale, extensie) {
+export async function formatReal(cale) {
   const fisier = await open(cale, 'r');
   try {
     const { buffer } = await fisier.read(Buffer.alloc(12), 0, 12, 0);
-    return Boolean(SEMNATURI[extensie]?.(buffer));
+    return Object.keys(SEMNATURI).find((extensie) => SEMNATURI[extensie](buffer)) ?? null;
   } finally {
     await fisier.close();
   }
