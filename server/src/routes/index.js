@@ -5,6 +5,7 @@ import carteRoutes from './carte.routes.js';
 import autorRoutes from './autor.routes.js';
 import categorieRoutes from './categorie.routes.js';
 import imprumutRoutes from './imprumut.routes.js';
+import recenzieRoutes from './recenzie.routes.js';
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.use('/carti', carteRoutes);
 router.use('/autori', autorRoutes);
 router.use('/categorii', categorieRoutes);
 router.use('/imprumuturi', imprumutRoutes);
+router.use('/recenzii', recenzieRoutes);
 
 export default router;
