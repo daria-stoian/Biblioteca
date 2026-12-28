@@ -1,5 +1,3 @@
-// adauga automat token-ul JWT in antetul Authorization
-
 const CHEIE_TOKEN = 'biblioweb_token';
 
 export const tokenStocat = {
@@ -85,6 +83,8 @@ export const api = {
   // Imprumuturi
   imprumuta: (carteId) => cerere('/imprumuturi', { metoda: 'POST', corp: { carteId } }),
   imprumuturileMele: () => cerere('/imprumuturi/ale-mele'),
+  adaugaRecenzie: (recenzie) => cerere('/recenzii', { metoda: 'POST', corp: recenzie }),
+  stergeRecenzie: (id) => cerere(`/recenzii/${id}`, { metoda: 'DELETE' }),
   returneaza: (id) => cerere(`/imprumuturi/${id}/returnare`, { metoda: 'POST' }),
   prelungeste: (id) => cerere(`/imprumuturi/${id}/prelungire`, { metoda: 'POST' }),
 

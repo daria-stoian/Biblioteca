@@ -140,6 +140,14 @@ input:focus, select:focus { outline: 2px solid #f2b632; outline-offset: 1px; }
 .date-carte dd { margin: 0; }
 .recenzie { border-top: 1px solid #e0d0f0; padding: 0.75rem 0; }
 .stele { color: #f2b632; letter-spacing: 1px; }
+.recenzie-antet { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.recenzie-antet .buton-link { margin-left: auto; font-size: 0.85rem; }
+.formular-recenzie { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; padding-bottom: 1rem; }
+.formular-recenzie .buton { align-self: flex-start; }
+.alege-nota { display: flex; align-items: center; gap: 0.1rem; }
+.stea { background: none; border: none; padding: 0 0.1rem; font-size: 1.7rem; line-height: 1; color: #d9c6ec; cursor: pointer; }
+.stea.plina { color: #f2b632; }
+.alege-nota .secundar { margin-left: 0.5rem; }
 
 /* Imprumuturi */
 .lista-imprumuturi { display: flex; flex-direction: column; gap: 0.75rem; }

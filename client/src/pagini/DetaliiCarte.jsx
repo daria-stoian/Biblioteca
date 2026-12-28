@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { useAuth } from '../auth/useAuth.js';
 import Coperta from '../componente/Coperta.jsx';
 import ButonPdf from '../componente/ButonPdf.jsx';
+import FormularRecenzie from '../componente/FormularRecenzie.jsx';
 import { formatData, textStatus } from '../format.js';
 
 const stele = (nota) => '★'.repeat(nota) + '☆'.repeat(5 - nota);
@@ -14,13 +15,24 @@ export default function DetaliiCarte() {
   const [incarcat, setIncarcat] = useState({ id: null, carte: null, eroare: '' });
   const [mesaj, setMesaj] = useState(null);
   const [seTrimite, setSeTrimite] = useState(false);
+  const [versiune, setVersiune] = useState(0); // crește după o recenzie adăugată sau ștearsă => reîncărcare
+  const [imprumutate, setImprumutate] = useState(null); // id-urile cărților împrumutate vreodată
 
   useEffect(() => {
     api
       .carte(id)
       .then((carte) => setIncarcat({ id, carte, eroare: '' }))
       .catch((err) => setIncarcat({ id, carte: null, eroare: err.message }));
-  }, [id]);
+  }, [id, versiune]);
+
+  // Recenzia se poate scrie doar pentru o carte împrumutată cel puțin o dată (verificat și pe server)
+  useEffect(() => {
+    if (!utilizator) return;
+    api
+      .imprumuturileMele()
+      .then((lista) => setImprumutate(new Set(lista.map((i) => i.carte.id))))
+      .catch(() => setImprumutate(new Set()));
+  }, [utilizator]);
 
   const esteCurent = incarcat.id === id;
   const carte = esteCurent ? incarcat.carte : null;
@@ -32,6 +44,7 @@ export default function DetaliiCarte() {
     try {
       const imprumut = await api.imprumuta(carte.id);
       setMesaj({ tip: 'succes', text: `Carte împrumutată! Termen de returnare: ${formatData(imprumut.dataScadenta)}.` });
+      setImprumutate((ids) => new Set(ids).add(carte.id));
     } catch (err) {
       // Regulile sunt verificate pe server
       setMesaj({ tip: 'eroare', text: err.message });
@@ -40,8 +53,21 @@ export default function DetaliiCarte() {
     }
   }
 
+  async function stergeRecenzia(recenzie) {
+    if (!window.confirm('Ștergi această recenzie?')) return;
+    try {
+      await api.stergeRecenzie(recenzie.id);
+      setVersiune((v) => v + 1);
+    } catch (err) {
+      setMesaj({ tip: 'eroare', text: err.message });
+    }
+  }
+
   if (eroare) return <div className="mesaj mesaj-eroare">{eroare}</div>;
   if (!carte) return <p className="secundar">Se încarcă…</p>;
+
+  const areRecenzie = carte.recenzii.some((r) => r.utilizator.id === utilizator?.id);
+  const poateSterge = (r) => r.utilizator.id === utilizator?.id || utilizator?.rol === 'Administrator';
 
   return (
     <>
@@ -101,12 +127,28 @@ export default function DetaliiCarte() {
 
       <section className="card" style={{ marginTop: '2rem' }}>
         <h2>Recenzii</h2>
+
+        {utilizator && !areRecenzie && imprumutate && (
+          imprumutate.has(carte.id) ? (
+            <FormularRecenzie carteId={carte.id} laPublicare={() => setVersiune((v) => v + 1)} />
+          ) : (
+            <p className="secundar">Poți scrie o recenzie după ce împrumuți această carte.</p>
+          )
+        )}
+
         {carte.recenzii.length === 0 && <p className="secundar">Nicio recenzie încă.</p>}
         {carte.recenzii.map((r) => (
           <div className="recenzie" key={r.id}>
-            <span className="stele" aria-label={`${r.nota} din 5`}>{stele(r.nota)}</span>{' '}
-            <strong>{r.utilizator.numeComplet}</strong>{' '}
-            <span className="secundar">· {formatData(r.dataPostare)}</span>
+            <div className="recenzie-antet">
+              <span className="stele" aria-label={`${r.nota} din 5`}>{stele(r.nota)}</span>
+              <strong>{r.utilizator.numeComplet}</strong>
+              <span className="secundar">· {formatData(r.dataPostare)}</span>
+              {poateSterge(r) && (
+                <button type="button" className="buton-link" onClick={() => stergeRecenzia(r)}>
+                  Șterge
+                </button>
+              )}
+            </div>
             {r.comentariu && <p>{r.comentariu}</p>}
           </div>
         ))}
