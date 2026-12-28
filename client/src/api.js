@@ -85,6 +85,9 @@ export const api = {
   imprumuturileMele: () => cerere('/imprumuturi/ale-mele'),
   adaugaRecenzie: (recenzie) => cerere('/recenzii', { metoda: 'POST', corp: recenzie }),
   stergeRecenzie: (id) => cerere(`/recenzii/${id}`, { metoda: 'DELETE' }),
+  listaDorinte: () => cerere('/lista-dorinte'),
+  adaugaInLista: (carteId) => cerere('/lista-dorinte', { metoda: 'POST', corp: { carteId } }),
+  eliminaDinLista: (carteId) => cerere(`/lista-dorinte/${carteId}`, { metoda: 'DELETE' }),
   returneaza: (id) => cerere(`/imprumuturi/${id}/returnare`, { metoda: 'POST' }),
   prelungeste: (id) => cerere(`/imprumuturi/${id}/prelungire`, { metoda: 'POST' }),
 

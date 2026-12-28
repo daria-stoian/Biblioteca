@@ -17,6 +17,7 @@ export default function DetaliiCarte() {
   const [seTrimite, setSeTrimite] = useState(false);
   const [versiune, setVersiune] = useState(0); // crește după o recenzie adăugată sau ștearsă => reîncărcare
   const [imprumutate, setImprumutate] = useState(null); // id-urile cărților împrumutate vreodată
+  const [inLista, setInLista] = useState(null); // cartea e în lista de dorințe? (null = încă nu se știe)
 
   useEffect(() => {
     api
@@ -33,6 +34,24 @@ export default function DetaliiCarte() {
       .then((lista) => setImprumutate(new Set(lista.map((i) => i.carte.id))))
       .catch(() => setImprumutate(new Set()));
   }, [utilizator]);
+
+  useEffect(() => {
+    if (!utilizator) return;
+    api
+      .listaDorinte()
+      .then((lista) => setInLista(lista.some((element) => element.carte.id === Number(id))))
+      .catch(() => setInLista(null));
+  }, [utilizator, id]);
+
+  async function schimbaLista() {
+    try {
+      if (inLista) await api.eliminaDinLista(carte.id);
+      else await api.adaugaInLista(carte.id);
+      setInLista(!inLista);
+    } catch (err) {
+      setMesaj({ tip: 'eroare', text: err.message });
+    }
+  }
 
   const esteCurent = incarcat.id === id;
   const carte = esteCurent ? incarcat.carte : null;
@@ -114,6 +133,11 @@ export default function DetaliiCarte() {
               <button className="buton" onClick={imprumutaCartea} disabled={!carte.disponibila || seTrimite}>
                 {seTrimite ? 'Se împrumută…' : 'Împrumută pentru 14 zile'}
               </button>
+              {inLista !== null && (
+                <button type="button" className="buton buton-secundar" onClick={schimbaLista}>
+                  {inLista ? '♥ Scoate din lista de dorințe' : '♡ Adaugă în lista de dorințe'}
+                </button>
+              )}
               {carte.arePdf && <ButonPdf carteId={carte.id} laEroare={(text) => setMesaj({ tip: 'eroare', text })} />}
             </div>
           ) : (

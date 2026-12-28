@@ -6,6 +6,7 @@ import DetaliiCarte from './pagini/DetaliiCarte.jsx';
 import Login from './pagini/Login.jsx';
 import Inregistrare from './pagini/Inregistrare.jsx';
 import ImprumuturileMele from './pagini/ImprumuturileMele.jsx';
+import ListaDorinte from './pagini/ListaDorinte.jsx';
 import PaginaInexistenta from './pagini/PaginaInexistenta.jsx';
 import AdminLayout from './pagini/admin/AdminLayout.jsx';
 import AdminCarti from './pagini/admin/AdminCarti.jsx';
@@ -29,6 +30,14 @@ export default function App() {
             element={
               <RutaProtejata>
                 <ImprumuturileMele />
+              </RutaProtejata>
+            }
+          />
+        <Route
+            path="/lista-dorinte"
+            element={
+              <RutaProtejata>
+                <ListaDorinte />
               </RutaProtejata>
             }
           />
