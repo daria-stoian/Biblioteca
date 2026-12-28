@@ -19,6 +19,7 @@ export default function Antet() {
         <nav className="meniu">
           <NavLink to="/" end>Catalog</NavLink>
           {utilizator && <NavLink to="/imprumuturi">Împrumuturile mele</NavLink>}
+          {utilizator && <NavLink to="/lista-dorinte">Lista de dorințe</NavLink>}
           {utilizator?.rol === 'Administrator' && <NavLink to="/admin">Administrare</NavLink>}
         </nav>
 
