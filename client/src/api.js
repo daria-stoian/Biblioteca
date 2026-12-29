@@ -95,6 +95,11 @@ export const api = {
   schimbaParola: (date) => cerere('/profil/parola', { metoda: 'PUT', corp: date }),
   incarcaPoza: (fisier) => cerere('/profil/poza', { metoda: 'POST', corp: formular(fisier) }),
   stergePoza: () => cerere('/profil/poza', { metoda: 'DELETE' }),
+  evenimente: (perioada) => cerere(`/evenimente${interogare({ perioada })}`),
+  eveniment: (id) => cerere(`/evenimente/${id}`),
+  rezerva: (evenimentId) => cerere(`/evenimente/${evenimentId}/rezervari`, { metoda: 'POST' }),
+  rezervarileMele: () => cerere('/rezervari/ale-mele'),
+  anuleazaRezervare: (id) => cerere(`/rezervari/${id}/anulare`, { metoda: 'POST' }),
   returneaza: (id) => cerere(`/imprumuturi/${id}/returnare`, { metoda: 'POST' }),
   prelungeste: (id) => cerere(`/imprumuturi/${id}/prelungire`, { metoda: 'POST' }),
 
@@ -118,5 +123,9 @@ export const api = {
     stergeCategorie: (id) => cerere(`/categorii/${id}`, { metoda: 'DELETE' }),
 
     imprumuturiDeschise: () => cerere('/imprumuturi'),
+    
+    adaugaEveniment: (date) => cerere('/evenimente', { metoda: 'POST', corp: date }),
+    modificaEveniment: (id, date) => cerere(`/evenimente/${id}`, { metoda: 'PUT', corp: date }),
+    stergeEveniment: (id) => cerere(`/evenimente/${id}`, { metoda: 'DELETE' }),
   },
 };
