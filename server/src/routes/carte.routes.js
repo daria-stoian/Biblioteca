@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   lista,
+  recomandari,
   detalii,
   coperti,
   adauga,
@@ -62,6 +63,18 @@ router.get('/', lista);
  *       403: { description: Utilizatorul nu este administrator }
  */
 router.get('/coperti', doarAdministrator, coperti); // inainte de /:id, altfel "coperti" ar fi luat drept id
+
+/**
+ * @openapi
+ * /carti/recomandari:
+ *   get:
+ *     summary: Recomandările pentru pagina de start
+ *     description: Câte 6 cărți - cele mai bine notate (media recenziilor), cele mai împrumutate și cele mai noi.
+ *     tags: [Catalog]
+ *     responses:
+ *       200: { description: '{ celeMaiBineNotate, celeMaiImprumutate, celeMaiNoi }' }
+ */
+router.get('/recomandari', recomandari); // tot inainte de /:id
 
 /**
  * @openapi

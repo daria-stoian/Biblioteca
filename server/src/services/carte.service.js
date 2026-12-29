@@ -40,6 +40,45 @@ export async function listaCarti({ cautare, categorieId, paginare }) {
   return raspunsPaginat(carti, total, paginare);
 }
 
+// Pagina de start
+const NUMAR_RECOMANDARI = 6;
+const oZecimala = (x) => Math.round(x * 10) / 10;
+
+export async function recomandari() {
+  const [note, imprumuturi, celeMaiNoi] = await Promise.all([
+    prisma.recenzie.groupBy({
+      by: ['carteId'],
+      _avg: { nota: true },
+      _count: { nota: true },
+      orderBy: [{ _avg: { nota: 'desc' } }, { _count: { nota: 'desc' } }],
+      take: NUMAR_RECOMANDARI,
+    }),
+    prisma.imprumut.groupBy({
+      by: ['carteId'],
+      _count: { carteId: true },
+      orderBy: { _count: { carteId: 'desc' } },
+      take: NUMAR_RECOMANDARI,
+    }),
+    // Cele mai mari id-uri sunt cele mai noi
+    prisma.carte.findMany({ orderBy: { id: 'desc' }, take: NUMAR_RECOMANDARI, select: campuriLista }),
+  ]);
+
+  // Datele cartilor din primele doua liste
+  const iduri = [...new Set([...note, ...imprumuturi].map((g) => g.carteId))];
+  const carti = await prisma.carte.findMany({ where: { id: { in: iduri } }, select: campuriLista });
+  const dupaId = new Map(carti.map((c) => [c.id, c]));
+
+  return {
+    celeMaiBineNotate: note.map((g) => ({
+      ...dupaId.get(g.carteId),
+      notaMedie: oZecimala(g._avg.nota),
+      numarRecenzii: g._count.nota,
+    })),
+    celeMaiImprumutate: imprumuturi.map((g) => ({ ...dupaId.get(g.carteId), numarImprumuturi: g._count.carteId })),
+    celeMaiNoi,
+  };
+}
+
 // Autor, categorie, descriere, coperta, disponibilitate si recenzii
 export async function detaliiCarte(id) {
   const carte = await prisma.carte.findUnique({
@@ -70,7 +109,7 @@ export async function detaliiCarte(id) {
     ...rest,
     arePdf: Boolean(fisierPdf),
     disponibila: carte.status === 'Disponibil',
-    notaMedie: note.length ? Math.round((note.reduce((a, b) => a + b, 0) / note.length) * 10) / 10 : null,
+    notaMedie: note.length ? oZecimala(note.reduce((a, b) => a + b, 0) / note.length) : null,
     numarRecenzii: note.length,
   };
 }
