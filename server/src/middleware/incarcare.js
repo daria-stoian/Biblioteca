@@ -8,8 +8,10 @@ import { AppError } from '../utils/AppError.js';
 // Fisierele incarcate stau in server/uploads, folder ignorat de Git
 export const DOSAR_COPERTI_INCARCATE = fileURLToPath(new URL('../../uploads/coperti/', import.meta.url));
 export const DOSAR_PDF = fileURLToPath(new URL('../../uploads/pdf/', import.meta.url));
+export const DOSAR_POZE = fileURLToPath(new URL('../../uploads/poze/', import.meta.url));
 mkdirSync(DOSAR_COPERTI_INCARCATE, { recursive: true });
 mkdirSync(DOSAR_PDF, { recursive: true });
+mkdirSync(DOSAR_POZE, { recursive: true });
 
 const MB = 1024 * 1024;
 
@@ -38,4 +40,11 @@ export const primestePdf = incarcator({
   tipuri: { 'application/pdf': '.pdf' },
   marimeMaximaMb: 50,
   mesajTip: 'Fișierul trebuie să fie de tip PDF.',
+});
+
+export const primestePoza = incarcator({
+  dosar: DOSAR_POZE,
+  tipuri: { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp' },
+  marimeMaximaMb: 5,
+  mesajTip: 'Poza trebuie să fie o imagine PNG, JPG sau WEBP.',
 });

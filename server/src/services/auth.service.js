@@ -4,8 +4,8 @@ import { prisma } from '../lib/prisma.js';
 import { config } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
 
-const RUNDE_BCRYPT = 10;
-const LUNGIME_MINIMA_PAROLA = 6;
+export const RUNDE_BCRYPT = 10;
+export const LUNGIME_MINIMA_PAROLA = 6;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const campuriPublice = {

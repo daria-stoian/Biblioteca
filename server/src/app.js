@@ -17,6 +17,8 @@ app.use(express.json());
 app.use('/coperti', express.static(fileURLToPath(new URL('../public/coperti', import.meta.url))));
 app.use('/coperti', express.static(fileURLToPath(new URL('../uploads/coperti', import.meta.url))));
 // PDF-urile (uploads/pdf) NU sunt servite public: se citesc doar prin GET /api/carti/:id/pdf
+// Pozele de profil (RF-08)
+app.use('/poze-profil', express.static(fileURLToPath(new URL('../uploads/poze', import.meta.url))));
 
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, { swaggerOptions: { persistAuthorization: true } }));
 app.use('/api', routes);

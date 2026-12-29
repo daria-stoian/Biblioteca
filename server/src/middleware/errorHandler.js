@@ -13,7 +13,7 @@ export function errorHandler(err, req, res, next) {
   if (err instanceof multer.MulterError) {
     const mesaj =
       err.code === 'LIMIT_FILE_SIZE'
-        ? 'Fișierul este prea mare (maximum 5 MB pentru copertă și 50 MB pentru PDF).'
+        ? 'Fișierul este prea mare (maximum 5 MB pentru imagini și 50 MB pentru PDF).'
         : 'Fișierul trebuie trimis într-un singur câmp, numit „fisier”.';
     return res.status(400).json({ eroare: mesaj });
   }

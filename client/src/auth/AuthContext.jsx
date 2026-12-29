@@ -35,9 +35,12 @@ export function AuthProvider({ children }) {
     setUtilizator(utilizator);
   }, []);
 
+  // Dupa modificarea profiluluiantetul si celelalte pagini primesc numele si poza
+  const actualizeazaUtilizator = useCallback((date) => setUtilizator((u) => ({ ...u, ...date })), []);
+
   const valoare = useMemo(
-    () => ({ utilizator, incarcare, autentificare, inregistrare, iesire }),
-    [utilizator, incarcare, autentificare, inregistrare, iesire],
+    () => ({ utilizator, incarcare, autentificare, inregistrare, iesire, actualizeazaUtilizator }),
+    [utilizator, incarcare, autentificare, inregistrare, iesire, actualizeazaUtilizator],
   );
 
   return <AuthContext.Provider value={valoare}>{children}</AuthContext.Provider>;
