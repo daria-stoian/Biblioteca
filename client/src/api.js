@@ -77,6 +77,8 @@ export const api = {
   carte: (id) => cerere(`/carti/${id}`),
   categorii: () => cerere('/categorii'),
   autori: (cautare) => cerere(`/autori${interogare({ cautare })}`),
+  autor: (id) => cerere(`/autori/${id}`),
+  recomandari: () => cerere('/carti/recomandari'),
   // PDF-ul cere token, deci nu se poate deschide printr-un simplu link: vine ca fisier (Blob)
   pdf: (carteId) => cerere(`/carti/${carteId}/pdf`, { fisier: true }),
 

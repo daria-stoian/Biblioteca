@@ -1,7 +1,10 @@
 import { Route, Routes } from 'react-router';
 import Antet from './componente/Antet.jsx';
 import RutaProtejata from './auth/RutaProtejata.jsx';
+import Start from './pagini/Start.jsx';
 import Catalog from './pagini/Catalog.jsx';
+import Autori from './pagini/Autori.jsx';
+import DetaliiAutor from './pagini/DetaliiAutor.jsx';
 import DetaliiCarte from './pagini/DetaliiCarte.jsx';
 import Login from './pagini/Login.jsx';
 import Inregistrare from './pagini/Inregistrare.jsx';
@@ -21,7 +24,10 @@ export default function App() {
       <Antet />
       <main className="continut">
         <Routes>
-          <Route path="/" element={<Catalog />} />
+          <Route path="/" element={<Start />} />
+          <Route path="/catalog" element={<Catalog />} />
+          <Route path="/autori" element={<Autori />} />
+          <Route path="/autori/:id" element={<DetaliiAutor />} />
           <Route path="/carti/:id" element={<DetaliiCarte />} />
           <Route path="/login" element={<Login />} />
           <Route path="/inregistrare" element={<Inregistrare />} />

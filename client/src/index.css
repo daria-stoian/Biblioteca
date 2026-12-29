@@ -240,3 +240,20 @@ textarea { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid #e0d0f0; bor
 .imprumut-intarziat { border-left: 4px solid #c0392b; }
 .titlu-sectiune { margin-top: 2rem; }
 .istoric .imprumut { opacity: 0.8; }
+
+/* Pagina de start */
+.erou { background: #ffffff; border: 1px solid #e0d0f0; border-radius: 14px; padding: 1.75rem 1.5rem; margin-bottom: 2rem; }
+.erou p { color: #6c757d; margin-top: 0; }
+.erou .filtre { margin-bottom: 1rem; }
+.categorii-start { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.categorie-start { padding: 0.3rem 0.8rem; border-radius: 999px; background: #f4ecf9; color: #5a0b99; text-decoration: none; font-size: 0.9rem; }
+.categorie-start span { opacity: 0.6; margin-left: 0.25rem; }
+.categorie-start:hover { background: #6a0dad; color: #ffffff; }
+.sectiune-start { margin-bottom: 2rem; }
+.carte-coperta .extra { font-size: 0.85rem; color: #5a0b99; }
+
+/* Autori */
+.lista-autori { list-style: none; padding: 0; margin: 0; background: #ffffff; border: 1px solid #e0d0f0; border-radius: 14px; }
+.lista-autori li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-top: 1px solid #f0e6f8; }
+.lista-autori li:first-child { border-top: none; }
+.biografie { max-width: 70ch; }
