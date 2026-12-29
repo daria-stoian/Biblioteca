@@ -8,6 +8,8 @@ import imprumutRoutes from './imprumut.routes.js';
 import recenzieRoutes from './recenzie.routes.js';
 import listaDorinteRoutes from './listaDorinte.routes.js';
 import profilRoutes from './profil.routes.js';
+import evenimentRoutes from './eveniment.routes.js';
+import rezervareRoutes from './rezervare.routes.js';
 
 const router = Router();
 
@@ -20,5 +22,7 @@ router.use('/imprumuturi', imprumutRoutes);
 router.use('/recenzii', recenzieRoutes);
 router.use('/lista-dorinte', listaDorinteRoutes);
 router.use('/profil', profilRoutes);
+router.use('/evenimente', evenimentRoutes);
+router.use('/rezervari', rezervareRoutes);
 
 export default router;

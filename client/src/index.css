@@ -188,6 +188,12 @@ input:focus, select:focus { outline: 2px solid #f2b632; outline-offset: 1px; }
   margin-bottom: -1px;
 }
 .file a.active { color: #6a0dad; border-bottom-color: #6a0dad; font-weight: 600; }
+/* Aceleasi file si ca butoane (pagina Evenimente) */
+.file button {
+  padding: 0.5rem 1rem; background: none; border: none; font: inherit; cursor: pointer;
+  color: #6f6a7d; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.file button.active { color: #6a0dad; border-bottom-color: #6a0dad; font-weight: 600; }
 
 .bara-actiuni { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
 .bara-actiuni .filtre { flex: 1; }
@@ -268,3 +274,21 @@ textarea { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid #e0d0f0; bor
 .profil-poza { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
 .profil-poza label.buton { cursor: pointer; }
 .profil-poza .buton-link { margin-left: 0.75rem; }
+
+/* Evenimente */
+.eticheta-Activa, .eticheta-Finalizata { background: #e3f5e9; color: #1e7e45; }
+.eticheta-Anulata { background: #efedf2; color: #5c5c66; }
+.rezervarile-mele { margin-bottom: 1.5rem; }
+.rezervarile-mele .tabel { border: none; }
+.lista-evenimente { display: flex; flex-direction: column; gap: 1rem; }
+.eveniment { display: grid; grid-template-columns: 72px 1fr auto; gap: 1.25rem; align-items: start; background: #ffffff; border: 1px solid #e0d0f0; border-radius: 14px; padding: 1.1rem 1.25rem; }
+.eveniment h3 { margin-bottom: 0.2rem; }
+.eveniment-info p { margin: 0.25rem 0; }
+.eveniment-data { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 72px; border-radius: 12px; background: #f4ecf9; color: #6a0dad; }
+.eveniment-data .zi { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.eveniment-data .luna { font-size: 0.85rem; text-transform: uppercase; }
+.eveniment-locuri { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; text-align: right; min-width: 170px; }
+@media (max-width: 640px) {
+  .eveniment { grid-template-columns: 56px 1fr; }
+  .eveniment-locuri { grid-column: 1 / -1; align-items: flex-start; text-align: left; }
+}

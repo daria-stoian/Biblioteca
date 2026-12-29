@@ -17,6 +17,9 @@ import FormularCarte from './pagini/admin/FormularCarte.jsx';
 import AdminAutori from './pagini/admin/AdminAutori.jsx';
 import AdminCategorii from './pagini/admin/AdminCategorii.jsx';
 import AdminImprumuturi from './pagini/admin/AdminImprumuturi.jsx';
+import AdminEvenimente from './pagini/admin/AdminEvenimente.jsx';
+import FormularEveniment from './pagini/admin/FormularEveniment.jsx';
+import Evenimente from './pagini/Evenimente.jsx';
 import Profil from './pagini/Profil.jsx';
 
 export default function App() {
@@ -29,6 +32,7 @@ export default function App() {
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/autori" element={<Autori />} />
           <Route path="/autori/:id" element={<DetaliiAutor />} />
+          <Route path="/evenimente" element={<Evenimente />} />
           <Route path="/carti/:id" element={<DetaliiCarte />} />
           <Route path="/login" element={<Login />} />
           <Route path="/inregistrare" element={<Inregistrare />} />
@@ -70,6 +74,9 @@ export default function App() {
             <Route path="autori" element={<AdminAutori />} />
             <Route path="categorii" element={<AdminCategorii />} />
             <Route path="imprumuturi" element={<AdminImprumuturi />} />
+            <Route path="evenimente" element={<AdminEvenimente />} />
+            <Route path="evenimente/nou" element={<FormularEveniment />} />
+            <Route path="evenimente/:id" element={<FormularEveniment />} />
           </Route>
 
           <Route path="*" element={<PaginaInexistenta />} />
