@@ -90,6 +90,11 @@ export const api = {
   listaDorinte: () => cerere('/lista-dorinte'),
   adaugaInLista: (carteId) => cerere('/lista-dorinte', { metoda: 'POST', corp: { carteId } }),
   eliminaDinLista: (carteId) => cerere(`/lista-dorinte/${carteId}`, { metoda: 'DELETE' }),
+  profil: () => cerere('/profil'),
+  modificaProfil: (date) => cerere('/profil', { metoda: 'PUT', corp: date }),
+  schimbaParola: (date) => cerere('/profil/parola', { metoda: 'PUT', corp: date }),
+  incarcaPoza: (fisier) => cerere('/profil/poza', { metoda: 'POST', corp: formular(fisier) }),
+  stergePoza: () => cerere('/profil/poza', { metoda: 'DELETE' }),
   returneaza: (id) => cerere(`/imprumuturi/${id}/returnare`, { metoda: 'POST' }),
   prelungeste: (id) => cerere(`/imprumuturi/${id}/prelungire`, { metoda: 'POST' }),
 

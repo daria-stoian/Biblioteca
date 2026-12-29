@@ -257,3 +257,14 @@ textarea { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid #e0d0f0; bor
 .lista-autori li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-top: 1px solid #f0e6f8; }
 .lista-autori li:first-child { border-top: none; }
 .biografie { max-width: 70ch; }
+
+/* Profil */
+.nume-utilizator { gap: 0.45rem; text-decoration: none; }
+.nume-utilizator:hover { background: rgba(255, 255, 255, 0.22); }
+.avatar { border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.avatar-initiale { display: inline-flex; align-items: center; justify-content: center; background: #f4ecf9; color: #6a0dad; font-weight: 700; }
+.pagina-profil { max-width: 720px; }
+.pagina-profil .card { margin-bottom: 1.5rem; }
+.profil-poza { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+.profil-poza label.buton { cursor: pointer; }
+.profil-poza .buton-link { margin-left: 0.75rem; }

@@ -17,6 +17,7 @@ import FormularCarte from './pagini/admin/FormularCarte.jsx';
 import AdminAutori from './pagini/admin/AdminAutori.jsx';
 import AdminCategorii from './pagini/admin/AdminCategorii.jsx';
 import AdminImprumuturi from './pagini/admin/AdminImprumuturi.jsx';
+import Profil from './pagini/Profil.jsx';
 
 export default function App() {
   return (
@@ -39,7 +40,15 @@ export default function App() {
               </RutaProtejata>
             }
           />
-        <Route
+          <Route
+            path="/profil"
+            element={
+              <RutaProtejata>
+                <Profil />
+              </RutaProtejata>
+            }
+          />
+          <Route
             path="/lista-dorinte"
             element={
               <RutaProtejata>

@@ -12,6 +12,7 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:3000',
       '/coperti': 'http://localhost:3000',
+      '/poze-profil': 'http://localhost:3000',
     },
   },
 })

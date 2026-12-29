@@ -1,6 +1,7 @@
 import { startTransition } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
+import Avatar from './Avatar.jsx';
 
 export default function Antet() {
   const { utilizator, iesire } = useAuth();
@@ -27,10 +28,11 @@ export default function Antet() {
         <div className="utilizator">
           {utilizator ? (
             <>
-            <span className="nume-utilizator">
+            <Link to="/profil" className="nume-utilizator" title="Profilul meu">
+                <Avatar utilizator={utilizator} marime={24} />
                 {utilizator.numeComplet}
                 {utilizator.rol === 'Administrator' && <span className="eticheta eticheta-admin">admin</span>}
-              </span>
+              </Link>
               <button className="buton buton-secundar buton-mic" onClick={deconectare}>Deconectare</button>
             </>
           ) : (
