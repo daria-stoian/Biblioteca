@@ -12,6 +12,10 @@ export async function lista(req, res) {
   res.json(rezultat);
 }
 
+export async function recomandari(req, res) {
+  res.json(await carteService.recomandari());
+}
+
 export async function detalii(req, res) {
   res.json(await carteService.detaliiCarte(citesteId(req.params.id, 'cărții')));
 }
