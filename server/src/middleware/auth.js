@@ -20,6 +20,20 @@ export function autentificare(req, res, next) {
   }
 }
 
+// Pentru rutele publice care folosesc utilizatorul doar daca exista (formularul de contact)
+export function autentificareOptionala(req, res, next) {
+  const [tip, token] = (req.headers.authorization || '').split(' ');
+  if (tip === 'Bearer' && token) {
+    try {
+      const date = jwt.verify(token, config.jwt.secret);
+      req.utilizator = { id: Number(date.sub), rol: date.rol };
+    } catch {
+      // token invalid
+    }
+  }
+  next();
+}
+
 export function autorizare(...roluriPermise) {
   return (req, res, next) => {
     if (!req.utilizator || !roluriPermise.includes(req.utilizator.rol)) {

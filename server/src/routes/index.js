@@ -10,6 +10,7 @@ import listaDorinteRoutes from './listaDorinte.routes.js';
 import profilRoutes from './profil.routes.js';
 import evenimentRoutes from './eveniment.routes.js';
 import rezervareRoutes from './rezervare.routes.js';
+import contactRoutes from './contact.routes.js';
 
 const router = Router();
 
@@ -24,5 +25,6 @@ router.use('/lista-dorinte', listaDorinteRoutes);
 router.use('/profil', profilRoutes);
 router.use('/evenimente', evenimentRoutes);
 router.use('/rezervari', rezervareRoutes);
+router.use('/contact', contactRoutes);
 
 export default router;

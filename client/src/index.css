@@ -292,3 +292,15 @@ textarea { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid #e0d0f0; bor
   .eveniment { grid-template-columns: 56px 1fr; }
   .eveniment-locuri { grid-column: 1 / -1; align-items: flex-start; text-align: left; }
 }
+
+/* Contact */
+.subsol { display: flex; justify-content: center; gap: 1.5rem; padding: 1.25rem 1rem 2rem; color: #6c757d; font-size: 0.9rem; border-top: 1px solid #e0d0f0; }
+.formular-contact { margin: 0 auto; }
+.eticheta-Necitit { background: #fff4d6; color: #8a5a00; }
+.eticheta-Citit { background: #efedf2; color: #5c5c66; }
+.eticheta-Raspuns_Trimis { background: #e3f5e9; color: #1e7e45; }
+.lista-mesaje { display: flex; flex-direction: column; gap: 1rem; }
+.mesaj-contact.necitit { border-left: 4px solid #6a0dad; }
+.mesaj-contact-antet { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
+.mesaj-contact-antet .eticheta { margin-left: auto; }
+.mesaj-contact-text { white-space: pre-wrap; margin: 0.75rem 0; }

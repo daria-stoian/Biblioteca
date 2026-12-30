@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router';
+import { Link, Route, Routes } from 'react-router';
 import Antet from './componente/Antet.jsx';
 import RutaProtejata from './auth/RutaProtejata.jsx';
 import Start from './pagini/Start.jsx';
@@ -21,6 +21,8 @@ import AdminEvenimente from './pagini/admin/AdminEvenimente.jsx';
 import FormularEveniment from './pagini/admin/FormularEveniment.jsx';
 import Evenimente from './pagini/Evenimente.jsx';
 import Profil from './pagini/Profil.jsx';
+import Contact from './pagini/Contact.jsx';
+import AdminMesaje from './pagini/admin/AdminMesaje.jsx';
 
 export default function App() {
   return (
@@ -33,6 +35,7 @@ export default function App() {
           <Route path="/autori" element={<Autori />} />
           <Route path="/autori/:id" element={<DetaliiAutor />} />
           <Route path="/evenimente" element={<Evenimente />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/carti/:id" element={<DetaliiCarte />} />
           <Route path="/login" element={<Login />} />
           <Route path="/inregistrare" element={<Inregistrare />} />
@@ -77,11 +80,16 @@ export default function App() {
             <Route path="evenimente" element={<AdminEvenimente />} />
             <Route path="evenimente/nou" element={<FormularEveniment />} />
             <Route path="evenimente/:id" element={<FormularEveniment />} />
+            <Route path="mesaje" element={<AdminMesaje />} />
           </Route>
 
           <Route path="*" element={<PaginaInexistenta />} />
         </Routes>
       </main>
+      <footer className="subsol">
+        <span>📚 BiblioWeb</span>
+        <Link to="/contact">Contact</Link>
+      </footer>
     </>
   );
 }

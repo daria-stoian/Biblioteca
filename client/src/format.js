@@ -25,5 +25,8 @@ export const textStatus = {
   Activa: 'Activă',
   Anulata: 'Anulată',
   Finalizata: 'Finalizată',
+    Necitit: 'Necitit',
+  Citit: 'Citit',
+  Raspuns_Trimis: 'Răspuns trimis',
 };
 

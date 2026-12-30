@@ -100,6 +100,7 @@ export const api = {
   rezerva: (evenimentId) => cerere(`/evenimente/${evenimentId}/rezervari`, { metoda: 'POST' }),
   rezervarileMele: () => cerere('/rezervari/ale-mele'),
   anuleazaRezervare: (id) => cerere(`/rezervari/${id}/anulare`, { metoda: 'POST' }),
+  trimiteMesaj: (date) => cerere('/contact', { metoda: 'POST', corp: date }),
   returneaza: (id) => cerere(`/imprumuturi/${id}/returnare`, { metoda: 'POST' }),
   prelungeste: (id) => cerere(`/imprumuturi/${id}/prelungire`, { metoda: 'POST' }),
 
@@ -127,5 +128,9 @@ export const api = {
     adaugaEveniment: (date) => cerere('/evenimente', { metoda: 'POST', corp: date }),
     modificaEveniment: (id, date) => cerere(`/evenimente/${id}`, { metoda: 'PUT', corp: date }),
     stergeEveniment: (id) => cerere(`/evenimente/${id}`, { metoda: 'DELETE' }),
+    
+    mesaje: (status) => cerere(`/contact${interogare({ status })}`),
+    statusMesaj: (id, status) => cerere(`/contact/${id}/status`, { metoda: 'PATCH', corp: { status } }),
+    stergeMesaj: (id) => cerere(`/contact/${id}`, { metoda: 'DELETE' }),
   },
 };
