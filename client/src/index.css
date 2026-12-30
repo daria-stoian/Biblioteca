@@ -304,3 +304,21 @@ textarea { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid #e0d0f0; bor
 .mesaj-contact-antet { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
 .mesaj-contact-antet .eticheta { margin-left: auto; }
 .mesaj-contact-text { white-space: pre-wrap; margin: 0.75rem 0; }
+
+/* Meniul contului */
+.meniu-cont { position: relative; }
+button.nume-utilizator { font: inherit; color: #fff; cursor: pointer; }
+.nume-utilizator .sageata { font-size: 0.75rem; opacity: 0.8; }
+.meniu-cont-lista {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 20;
+  display: flex; flex-direction: column; min-width: 220px; padding: 0.4rem;
+  background: #ffffff; border: 1px solid #e0d0f0; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(60, 0, 100, 0.18);
+}
+.meniu-cont-lista a, .meniu-cont-lista button {
+  padding: 0.55rem 0.8rem; border-radius: 8px; border: none; background: none;
+  font: inherit; text-align: left; color: #2c3e50; text-decoration: none; cursor: pointer;
+}
+.meniu-cont-lista a:hover, .meniu-cont-lista button:hover { background: #f4ecf9; color: #6a0dad; }
+.meniu-cont-lista a.active { color: #6a0dad; font-weight: 600; }
+.meniu-cont-lista hr { border: none; border-top: 1px solid #f0e6f8; margin: 0.3rem 0; }
