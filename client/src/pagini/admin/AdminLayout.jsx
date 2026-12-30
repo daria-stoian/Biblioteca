@@ -10,6 +10,7 @@ export default function AdminLayout() {
         <NavLink to="/admin/categorii">Categorii</NavLink>
         <NavLink to="/admin/imprumuturi">Împrumuturi active</NavLink>
         <NavLink to="/admin/evenimente">Evenimente</NavLink>
+        <NavLink to="/admin/mesaje">Mesaje</NavLink>
       </nav>
       <Outlet />
     </>
