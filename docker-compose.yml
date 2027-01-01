@@ -1,5 +1,6 @@
-# BiblioWeb v2.0 - deocamdata doar baza de date.
-# Serviciile "server" (Express) si "client" (React) se adauga in Etapa 3.
+# BiblioWeb v2.0: baza de date, API-ul si interfata
+#   docker compose up -d --build   -> http://localhost:8080
+# Pentru dezvoltare se poate porni doar baza de date: docker compose up -d db
 services:
   db:
     image: postgres:17-alpine
@@ -19,5 +20,38 @@ services:
       timeout: 3s
       retries: 10
 
+  server:
+    build: ./server
+    container_name: biblioweb-server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # In reteaua Docker, baza de date se gaseste dupa numele serviciului (db), pe portul intern 5432
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?schema=public
+      PORT: 3000
+      CLIENT_URL: http://localhost:${CLIENT_PORT:-8080}
+      JWT_SECRET: ${JWT_SECRET:?Seteaza JWT_SECRET in fisierul .env din radacina}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrator}
+    ports:
+      - "${SERVER_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/uploads
+
+  client:
+    build: ./client
+    container_name: biblioweb-client
+    restart: unless-stopped
+    depends_on:
+      server:
+        condition: service_healthy
+    ports:
+      - "${CLIENT_PORT:-8080}:80"
+
 volumes:
   pgdata:
+  uploads:
