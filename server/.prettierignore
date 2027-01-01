@@ -1,0 +1,5 @@
+# Generate automat
+package-lock.json
+prisma/migrations/
+uploads/
+public/

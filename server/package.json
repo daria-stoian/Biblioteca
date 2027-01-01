@@ -10,13 +10,16 @@
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node --env-file=.env src/server.js",
     "db:seed": "node --env-file=.env prisma/seed.js",
-    "test": "node --test"
+    "test": "node --test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "prettier": "^3.10.3",
     "prisma": "^6.19.3"
   },
   "dependencies": {
