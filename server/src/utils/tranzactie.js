@@ -6,7 +6,8 @@ export async function inTranzactie(operatie) {
   try {
     return await prisma.$transaction(operatie, { isolationLevel: 'Serializable' });
   } catch (err) {
-    if (err.code === 'P2034') throw new AppError(409, 'Operația s-a suprapus cu alta. Încearcă din nou.');
+    if (err.code === 'P2034')
+      throw new AppError(409, 'Operația s-a suprapus cu alta. Încearcă din nou.');
     throw err;
   }
 }

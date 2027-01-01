@@ -23,7 +23,10 @@ export default function Catalog() {
 
   // Categoriile se incarca o singura data
   useEffect(() => {
-    api.categorii().then(setCategorii).catch(() => setCategorii([]));
+    api
+      .categorii()
+      .then(setCategorii)
+      .catch(() => setCategorii([]));
   }, []);
 
   // Cartile se reincarca la fiecare schimbare de cautare, categorie sau pagina
@@ -68,7 +71,11 @@ export default function Catalog() {
           value={textCautare}
           onChange={(e) => setTextCautare(e.target.value)}
         />
-        <select value={categorieId} onChange={(e) => seteaza({ categorieId: e.target.value })} aria-label="Categorie">
+        <select
+          value={categorieId}
+          onChange={(e) => seteaza({ categorieId: e.target.value })}
+          aria-label="Categorie"
+        >
           <option value="">Toate categoriile</option>
           {categorii.map((c) => (
             <option key={c.id} value={c.id}>

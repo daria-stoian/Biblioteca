@@ -1,6 +1,12 @@
 import { Router } from 'express';
 import { autentificare, autorizare } from '../middleware/auth.js';
-import { imprumuta, aleMele, toate, returneaza, prelungeste } from '../controllers/imprumut.controller.js';
+import {
+  imprumuta,
+  aleMele,
+  toate,
+  returneaza,
+  prelungeste,
+} from '../controllers/imprumut.controller.js';
 
 const router = Router();
 

@@ -28,7 +28,9 @@ export function errorHandler(err, req, res, next) {
     return res.status(409).json({ eroare: 'Există deja o înregistrare cu această valoare.' });
   }
   if (err.code === 'P2003') {
-    return res.status(409).json({ eroare: 'Înregistrarea este folosită în altă parte și nu poate fi modificată sau ștearsă.' });
+    return res.status(409).json({
+      eroare: 'Înregistrarea este folosită în altă parte și nu poate fi modificată sau ștearsă.',
+    });
   }
   if (err.code === 'P2025') {
     return res.status(404).json({ eroare: 'Înregistrarea nu a fost găsită.' });

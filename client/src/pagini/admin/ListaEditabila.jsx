@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export default function ListaEditabila({ eticheta, textNou, camp, incarcaLista, adauga, modifica, sterge }) {
+export default function ListaEditabila({
+  eticheta,
+  textNou,
+  camp,
+  incarcaLista,
+  adauga,
+  modifica,
+  sterge,
+}) {
   const [elemente, setElemente] = useState(null);
   const [numeNou, setNumeNou] = useState('');
   const [editat, setEditat] = useState(null);
@@ -35,7 +43,13 @@ export default function ListaEditabila({ eticheta, textNou, camp, incarcaLista, 
 
   async function salveaza(e) {
     e.preventDefault();
-    if (await executa(() => modifica(editat.id, { [camp]: editat.nume.trim() }), 'Modificare salvată.')) setEditat(null);
+    if (
+      await executa(
+        () => modifica(editat.id, { [camp]: editat.nume.trim() }),
+        'Modificare salvată.',
+      )
+    )
+      setEditat(null);
   }
 
   function stergeElement(el) {
@@ -46,7 +60,12 @@ export default function ListaEditabila({ eticheta, textNou, camp, incarcaLista, 
   return (
     <>
       <form className="filtre" onSubmit={adaugaElement}>
-        <input placeholder={textNou} value={numeNou} onChange={(e) => setNumeNou(e.target.value)} required />
+        <input
+          placeholder={textNou}
+          value={numeNou}
+          onChange={(e) => setNumeNou(e.target.value)}
+          required
+        />
         <button className="buton">+ Adaugă</button>
       </form>
 
@@ -75,7 +94,11 @@ export default function ListaEditabila({ eticheta, textNou, camp, incarcaLista, 
                         autoFocus
                       />
                       <button className="buton buton-mic">Salvează</button>
-                      <button type="button" className="buton buton-secundar buton-mic" onClick={() => setEditat(null)}>
+                      <button
+                        type="button"
+                        className="buton buton-secundar buton-mic"
+                        onClick={() => setEditat(null)}
+                      >
                         Renunță
                       </button>
                     </form>
@@ -87,21 +110,25 @@ export default function ListaEditabila({ eticheta, textNou, camp, incarcaLista, 
                   <td>{el._count.carti}</td>
                   <td>
                     <div className="actiuni-rand">
-                    <button
-                      className="buton buton-secundar buton-mic"
-                      onClick={() => setEditat({ id: el.id, nume: el[camp] })}
-                    >
-                      Redenumește
-                    </button>
-                    <button
-                      className="buton buton-pericol buton-mic"
-                      onClick={() => stergeElement(el)}
-                      disabled={el._count.carti > 0}
-                      title={el._count.carti > 0 ? 'Are cărți în catalog, nu poate fi șters' : undefined}
-                    >
-                      Șterge
-                    </button>
-                  </div>
+                      <button
+                        className="buton buton-secundar buton-mic"
+                        onClick={() => setEditat({ id: el.id, nume: el[camp] })}
+                      >
+                        Redenumește
+                      </button>
+                      <button
+                        className="buton buton-pericol buton-mic"
+                        onClick={() => stergeElement(el)}
+                        disabled={el._count.carti > 0}
+                        title={
+                          el._count.carti > 0
+                            ? 'Are cărți în catalog, nu poate fi șters'
+                            : undefined
+                        }
+                      >
+                        Șterge
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ),

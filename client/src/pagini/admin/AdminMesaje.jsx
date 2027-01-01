@@ -63,22 +63,33 @@ export default function AdminMesaje() {
 
       <div className="lista-mesaje">
         {rezultat?.mesaje.map((m) => (
-          <article key={m.id} className={`card mesaj-contact ${m.status === 'Necitit' ? 'necitit' : ''}`}>
+          <article
+            key={m.id}
+            className={`card mesaj-contact ${m.status === 'Necitit' ? 'necitit' : ''}`}
+          >
             <div className="mesaj-contact-antet">
               <strong>{m.numeExpeditor}</strong>
               <a href={`mailto:${m.emailExpeditor}`}>{m.emailExpeditor}</a>
-              {m.utilizator && <span className="secundar mic">(cont: {m.utilizator.numeComplet})</span>}
+              {m.utilizator && (
+                <span className="secundar mic">(cont: {m.utilizator.numeComplet})</span>
+              )}
               <span className="secundar mic">{formatDataOra(m.dataTrimitere)}</span>
               <span className={`eticheta eticheta-${m.status}`}>{textStatus[m.status]}</span>
             </div>
             <p className="mesaj-contact-text">{m.mesaj}</p>
             <div className="actiuni-rand">
               {m.status === 'Necitit' ? (
-                <button className="buton buton-secundar buton-mic" onClick={() => schimbaStatus(m, 'Citit')}>
+                <button
+                  className="buton buton-secundar buton-mic"
+                  onClick={() => schimbaStatus(m, 'Citit')}
+                >
                   Marchează ca citit
                 </button>
               ) : (
-                <button className="buton buton-secundar buton-mic" onClick={() => schimbaStatus(m, 'Necitit')}>
+                <button
+                  className="buton buton-secundar buton-mic"
+                  onClick={() => schimbaStatus(m, 'Necitit')}
+                >
                   Marchează ca necitit
                 </button>
               )}

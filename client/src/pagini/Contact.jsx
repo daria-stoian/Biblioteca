@@ -22,7 +22,11 @@ export default function Contact() {
     setSeTrimite(true);
     setMesaj(null);
     try {
-      const raspuns = await api.trimiteMesaj({ numeExpeditor: nume, emailExpeditor: email, mesaj: date.mesaj });
+      const raspuns = await api.trimiteMesaj({
+        numeExpeditor: nume,
+        emailExpeditor: email,
+        mesaj: date.mesaj,
+      });
       setMesaj({ tip: 'succes', text: raspuns.mesaj });
       setDate({ ...date, mesaj: '' });
     } catch (err) {
@@ -36,7 +40,8 @@ export default function Contact() {
     <form className="card formular-lat formular-contact" onSubmit={trimite}>
       <h1>Contact</h1>
       <p className="secundar">
-        Ai o întrebare despre o carte, un împrumut sau un eveniment? Scrie-ne și îți răspundem pe email.
+        Ai o întrebare despre o carte, un împrumut sau un eveniment? Scrie-ne și îți răspundem pe
+        email.
       </p>
       {mesaj && <div className={`mesaj mesaj-${mesaj.tip}`}>{mesaj.text}</div>}
 
@@ -47,12 +52,24 @@ export default function Contact() {
         </label>
         <label className="camp">
           Email
-          <input type="email" value={email} onChange={schimba('emailExpeditor')} required maxLength={150} />
+          <input
+            type="email"
+            value={email}
+            onChange={schimba('emailExpeditor')}
+            required
+            maxLength={150}
+          />
         </label>
       </div>
       <label className="camp">
         Mesaj
-        <textarea value={date.mesaj} onChange={schimba('mesaj')} required maxLength={MAX_MESAJ} rows={6} />
+        <textarea
+          value={date.mesaj}
+          onChange={schimba('mesaj')}
+          required
+          maxLength={MAX_MESAJ}
+          rows={6}
+        />
         <span className="secundar mic">
           {date.mesaj.length} / {MAX_MESAJ} caractere
         </span>

@@ -16,7 +16,10 @@ export function autentificare(req, res, next) {
     req.utilizator = { id: Number(date.sub), rol: date.rol };
     next();
   } catch {
-    throw new AppError(401, 'Sesiunea a expirat sau token-ul este invalid. Autentifică-te din nou.');
+    throw new AppError(
+      401,
+      'Sesiunea a expirat sau token-ul este invalid. Autentifică-te din nou.',
+    );
   }
 }
 

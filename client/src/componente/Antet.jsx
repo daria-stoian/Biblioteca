@@ -8,7 +8,9 @@ export default function Antet() {
   return (
     <header className="antet">
       <div className="antet-continut">
-        <Link to="/" className="logo">📚 BiblioWeb</Link>
+        <Link to="/" className="logo">
+          📚 BiblioWeb
+        </Link>
 
         {/* In bara raman paginile pentru toata lumea; cele personale sunt in meniul contului */}
         <nav className="meniu">
@@ -24,7 +26,9 @@ export default function Antet() {
           ) : (
             <>
               <Link to="/login">Autentificare</Link>
-              <Link to="/inregistrare" className="buton buton-secundar buton-mic">Cont nou</Link>
+              <Link to="/inregistrare" className="buton buton-secundar buton-mic">
+                Cont nou
+              </Link>
             </>
           )}
         </div>

@@ -5,7 +5,9 @@ export default function AdminLayout() {
     <>
       <h1>Administrare</h1>
       <nav className="file">
-        <NavLink to="/admin" end>Cărți</NavLink>
+        <NavLink to="/admin" end>
+          Cărți
+        </NavLink>
         <NavLink to="/admin/autori">Autori</NavLink>
         <NavLink to="/admin/categorii">Categorii</NavLink>
         <NavLink to="/admin/imprumuturi">Împrumuturi active</NavLink>

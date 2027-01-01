@@ -4,11 +4,15 @@ import { AppError } from '../utils/AppError.js';
 import { intreg, text, dinLista } from '../utils/validare.js';
 
 // locuriDisponibile = capacitatea evenimentului; locuriRezervate = rezervarile active
-export const cuLocuriLibere = (e) => ({ ...e, locuriLibere: Math.max(0, e.locuriDisponibile - e.locuriRezervate) });
+export const cuLocuriLibere = (e) => ({
+  ...e,
+  locuriLibere: Math.max(0, e.locuriDisponibile - e.locuriRezervate),
+});
 export const aTrecut = (e, acum = new Date()) => new Date(e.dataOra) <= acum;
 
 export async function listaEvenimente({ perioada } = {}) {
-  const trecute = dinLista(perioada ?? 'viitoare', 'Perioada', ['viitoare', 'trecute']) === 'trecute';
+  const trecute =
+    dinLista(perioada ?? 'viitoare', 'Perioada', ['viitoare', 'trecute']) === 'trecute';
   const acum = new Date();
   const evenimente = await prisma.eveniment.findMany({
     where: trecute ? { dataOra: { lte: acum } } : { dataOra: { gt: acum } },
@@ -28,7 +32,8 @@ export async function detaliiEveniment(id) {
 
 function dateEveniment(corp) {
   const dataOra = new Date(corp?.dataOra);
-  if (!corp?.dataOra || Number.isNaN(dataOra.getTime())) throw new AppError(400, 'Data și ora nu sunt valide.');
+  if (!corp?.dataOra || Number.isNaN(dataOra.getTime()))
+    throw new AppError(400, 'Data și ora nu sunt valide.');
   return {
     titluEveniment: text(corp?.titluEveniment, 'Titlul', { obligatoriu: true, max: 200 }),
     descriere: text(corp?.descriere, 'Descrierea', { max: 2000 }),
@@ -50,7 +55,10 @@ export async function modificaEveniment(id, corp) {
   const date = dateEveniment(corp);
   // Capacitatea nu poate scadea sub rezervarile deja facute
   if (date.locuriDisponibile < existent.locuriRezervate) {
-    throw new AppError(409, `Nu poți reduce locurile sub ${existent.locuriRezervate}, numărul rezervărilor active.`);
+    throw new AppError(
+      409,
+      `Nu poți reduce locurile sub ${existent.locuriRezervate}, numărul rezervărilor active.`,
+    );
   }
   return cuLocuriLibere(await prisma.eveniment.update({ where: { id }, data: date }));
 }

@@ -1,6 +1,13 @@
 import { Router } from 'express';
 import { autentificare, doarAdministrator } from '../middleware/auth.js';
-import { lista, detalii, adauga, modifica, sterge, rezerva } from '../controllers/eveniment.controller.js';
+import {
+  lista,
+  detalii,
+  adauga,
+  modifica,
+  sterge,
+  rezerva,
+} from '../controllers/eveniment.controller.js';
 
 const router = Router();
 

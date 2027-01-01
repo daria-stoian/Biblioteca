@@ -25,7 +25,10 @@ export default function AdminCarti() {
     const nou = carte.status === 'Disponibil' ? 'Indisponibil' : 'Disponibil';
     try {
       await api.admin.schimbaStatus(carte.id, nou);
-      setMesaj({ tip: 'succes', text: `„${carte.titlu}” este acum ${textStatus[nou].toLowerCase()}.` });
+      setMesaj({
+        tip: 'succes',
+        text: `„${carte.titlu}” este acum ${textStatus[nou].toLowerCase()}.`,
+      });
       incarca();
     } catch (err) {
       setMesaj({ tip: 'eroare', text: err.message });
@@ -54,10 +57,17 @@ export default function AdminCarti() {
             setFiltre({ cautare: cautare.trim(), pagina: 1 });
           }}
         >
-          <input type="search" placeholder="Caută după titlu…" value={cautare} onChange={(e) => setCautare(e.target.value)} />
+          <input
+            type="search"
+            placeholder="Caută după titlu…"
+            value={cautare}
+            onChange={(e) => setCautare(e.target.value)}
+          />
           <button className="buton buton-secundar">Caută</button>
         </form>
-        <Link to="/admin/carti/noua" className="buton">+ Adaugă carte</Link>
+        <Link to="/admin/carti/noua" className="buton">
+          + Adaugă carte
+        </Link>
       </div>
 
       {mesaj && <div className={`mesaj mesaj-${mesaj.tip}`}>{mesaj.text}</div>}
@@ -79,7 +89,9 @@ export default function AdminCarti() {
             <tbody>
               {rezultat.elemente.map((c) => (
                 <tr key={c.id}>
-                  <td><Link to={`/carti/${c.id}`}>{c.titlu}</Link></td>
+                  <td>
+                    <Link to={`/carti/${c.id}`}>{c.titlu}</Link>
+                  </td>
                   <td>{c.autor.numeAutor}</td>
                   <td>{c.categorie.numeCategorie}</td>
                   <td>{c.anPublicare}</td>
@@ -94,9 +106,13 @@ export default function AdminCarti() {
                   </td>
                   <td>
                     <div className="actiuni-rand">
-                    <Link to={`/admin/carti/${c.id}`} className="buton buton-secundar buton-mic">Editează</Link>
-                    <button className="buton buton-pericol buton-mic" onClick={() => sterge(c)}>Șterge</button>
-                  </div>
+                      <Link to={`/admin/carti/${c.id}`} className="buton buton-secundar buton-mic">
+                        Editează
+                      </Link>
+                      <button className="buton buton-pericol buton-mic" onClick={() => sterge(c)}>
+                        Șterge
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

@@ -46,7 +46,9 @@ export function descrieImprumut(imprumut, acum = new Date()) {
     status,
     zileIntarziere: deschis ? zileIntarziere(imprumut.dataScadenta, acum) : 0,
     zileRamase: deschis ? zileRamase(imprumut.dataScadenta, acum) : 0,
-    taxaEstimata: deschis ? calculeazaPenalizare(imprumut.dataScadenta, acum) : Number(imprumut.taxaPenalizare),
+    taxaEstimata: deschis
+      ? calculeazaPenalizare(imprumut.dataScadenta, acum)
+      : Number(imprumut.taxaPenalizare),
     poatePrelungi: imprumut.status === 'Activ' && acum <= imprumut.dataScadenta,
   };
 }

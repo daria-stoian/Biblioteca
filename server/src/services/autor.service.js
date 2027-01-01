@@ -45,16 +45,23 @@ export async function adaugaAutor(corp) {
 }
 
 export async function modificaAutor(id, corp) {
-  if (!(await prisma.autor.findUnique({ where: { id } }))) throw new AppError(404, 'Autorul nu a fost găsit.');
+  if (!(await prisma.autor.findUnique({ where: { id } })))
+    throw new AppError(404, 'Autorul nu a fost găsit.');
   return prisma.autor.update({ where: { id }, data: dateAutor(corp) });
 }
 
 // Un autor cu carti nu poate fi sters
 export async function stergeAutor(id) {
-  const autor = await prisma.autor.findUnique({ where: { id }, include: { _count: { select: { carti: true } } } });
+  const autor = await prisma.autor.findUnique({
+    where: { id },
+    include: { _count: { select: { carti: true } } },
+  });
   if (!autor) throw new AppError(404, 'Autorul nu a fost găsit.');
   if (autor._count.carti > 0) {
-    throw new AppError(409, `${autor.numeAutor} are cărți în catalog (${autor._count.carti}). Șterge sau mută întâi cărțile.`);
+    throw new AppError(
+      409,
+      `${autor.numeAutor} are cărți în catalog (${autor._count.carti}). Șterge sau mută întâi cărțile.`,
+    );
   }
   await prisma.autor.delete({ where: { id } });
 }

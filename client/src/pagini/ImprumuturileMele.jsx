@@ -16,7 +16,12 @@ function TimpRamas({ imprumut }) {
     );
   }
   const zile = imprumut.zileRamase; // calculat pe server pentru zilele de intarziere
-  if (zile <= 1) return <div className="timp timp-urgent">Termenul expiră {zile === 0 ? 'astăzi' : 'în mai puțin de o zi'}</div>;
+  if (zile <= 1)
+    return (
+      <div className="timp timp-urgent">
+        Termenul expiră {zile === 0 ? 'astăzi' : 'în mai puțin de o zi'}
+      </div>
+    );
   return <div className={`timp ${zile <= 3 ? 'timp-urgent' : ''}`}>Zile rămase: {zile}</div>;
 }
 
@@ -48,11 +53,17 @@ export default function ImprumuturileMele() {
     try {
       if (tip === 'returnare') {
         const rezultat = await api.returneaza(imprumut.id);
-        const taxa = rezultat.taxaPenalizare > 0 ? ` Taxă de penalizare: ${formatLei(rezultat.taxaPenalizare)}.` : '';
+        const taxa =
+          rezultat.taxaPenalizare > 0
+            ? ` Taxă de penalizare: ${formatLei(rezultat.taxaPenalizare)}.`
+            : '';
         setMesaj({ tip: 'succes', text: `„${imprumut.carte.titlu}” a fost returnată.${taxa}` });
       } else {
         const rezultat = await api.prelungeste(imprumut.id);
-        setMesaj({ tip: 'succes', text: `Termen prelungit până la ${formatData(rezultat.dataScadenta)}.` });
+        setMesaj({
+          tip: 'succes',
+          text: `Termen prelungit până la ${formatData(rezultat.dataScadenta)}.`,
+        });
       }
       incarca();
     } catch (err) {
@@ -63,7 +74,11 @@ export default function ImprumuturileMele() {
   }
 
   if (!imprumuturi) {
-    return mesaj ? <div className="mesaj mesaj-eroare">{mesaj.text}</div> : <p className="secundar">Se încarcă…</p>;
+    return mesaj ? (
+      <div className="mesaj mesaj-eroare">{mesaj.text}</div>
+    ) : (
+      <p className="secundar">Se încarcă…</p>
+    );
   }
 
   const deschise = imprumuturi.filter((i) => i.status !== 'Returnat');
@@ -72,16 +87,23 @@ export default function ImprumuturileMele() {
   const taxaDePlata = intarziate.reduce((suma, i) => suma + i.taxaEstimata, 0);
 
   const rand = (i) => (
-    <article className={`card imprumut ${i.status === 'Intarziat' ? 'imprumut-intarziat' : ''}`} key={i.id}>
+    <article
+      className={`card imprumut ${i.status === 'Intarziat' ? 'imprumut-intarziat' : ''}`}
+      key={i.id}
+    >
       <Coperta src={i.carte.imagineCoperta} titlu={i.carte.titlu} />
 
       <div>
-        <Link to={`/carti/${i.carte.id}`}><strong>{i.carte.titlu}</strong></Link>
+        <Link to={`/carti/${i.carte.id}`}>
+          <strong>{i.carte.titlu}</strong>
+        </Link>
         <div className="secundar">{i.carte.autor.numeAutor}</div>
         <span className={`eticheta eticheta-${i.status}`}>{textStatus[i.status]}</span>
         <div className="secundar mic">
           Împrumutată pe {formatData(i.dataImprumut)} ·{' '}
-          {i.dataReturnare ? `returnată pe ${formatData(i.dataReturnare)}` : `termen: ${formatData(i.dataScadenta)}`}
+          {i.dataReturnare
+            ? `returnată pe ${formatData(i.dataReturnare)}`
+            : `termen: ${formatData(i.dataScadenta)}`}
         </div>
         {i.status !== 'Returnat' && <TimpRamas imprumut={i} />}
         {i.status === 'Returnat' && i.taxaPenalizare > 0 && (
@@ -107,7 +129,11 @@ export default function ImprumuturileMele() {
               Prelungește +14 zile
             </button>
           )}
-          <button className="buton buton-mic" disabled={inLucru === i.id} onClick={() => actiune(i, 'returnare')}>
+          <button
+            className="buton buton-mic"
+            disabled={inLucru === i.id}
+            onClick={() => actiune(i, 'returnare')}
+          >
             Returnează
           </button>
         </div>
@@ -124,10 +150,18 @@ export default function ImprumuturileMele() {
           <div className="rezumat-valoare">
             {deschise.length} <span className="secundar">din {MAX_IMPRUMUTURI}</span>
           </div>
-          <div className="bara-progres" role="progressbar" aria-valuenow={deschise.length} aria-valuemin={0} aria-valuemax={MAX_IMPRUMUTURI}>
+          <div
+            className="bara-progres"
+            role="progressbar"
+            aria-valuenow={deschise.length}
+            aria-valuemin={0}
+            aria-valuemax={MAX_IMPRUMUTURI}
+          >
             <div
               className={deschise.length >= MAX_IMPRUMUTURI ? 'plina' : ''}
-              style={{ width: `${(Math.min(deschise.length, MAX_IMPRUMUTURI) / MAX_IMPRUMUTURI) * 100}%` }}
+              style={{
+                width: `${(Math.min(deschise.length, MAX_IMPRUMUTURI) / MAX_IMPRUMUTURI) * 100}%`,
+              }}
             />
           </div>
           <div className="secundar mic">
@@ -139,9 +173,9 @@ export default function ImprumuturileMele() {
         <div className={`card rezumat-element ${intarziate.length ? 'rezumat-alerta' : ''}`}>
           <div className="secundar mic">Cu termenul depășit</div>
           <div className="rezumat-valoare">{intarziate.length}</div>
-          <div className="secundar mic">{intarziate.length === 0
-            ? 'Totul e în regulă.'
-            : 'Returnează cât mai curând.'}</div>
+          <div className="secundar mic">
+            {intarziate.length === 0 ? 'Totul e în regulă.' : 'Returnează cât mai curând.'}
+          </div>
         </div>
         <div className={`card rezumat-element ${taxaDePlata ? 'rezumat-alerta' : ''}`}>
           <div className="secundar mic">Taxă de întârziere acumulată</div>

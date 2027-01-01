@@ -114,15 +114,24 @@ export async function prelungeste(id, utilizator) {
       throw new AppError(409, 'Nu poți prelungi un împrumut deja returnat.');
     }
     if (new Date() > existent.dataScadenta) {
-      throw new AppError(409, 'Nu poți prelungi un împrumut cu termenul depășit. Contactează biblioteca.');
+      throw new AppError(
+        409,
+        'Nu poți prelungi un împrumut cu termenul depășit. Contactează biblioteca.',
+      );
     }
     if (existent.status === 'Prelungit') {
-      throw new AppError(409, 'Împrumutul a fost deja prelungit. Nu mai sunt permise prelungiri suplimentare.');
+      throw new AppError(
+        409,
+        'Împrumutul a fost deja prelungit. Nu mai sunt permise prelungiri suplimentare.',
+      );
     }
 
     return tx.imprumut.update({
       where: { id },
-      data: { dataScadenta: adaugaZile(existent.dataScadenta, ZILE_PRELUNGIRE), status: 'Prelungit' },
+      data: {
+        dataScadenta: adaugaZile(existent.dataScadenta, ZILE_PRELUNGIRE),
+        status: 'Prelungit',
+      },
       include: cuCarte,
     });
   });

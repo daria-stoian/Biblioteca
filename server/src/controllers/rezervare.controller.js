@@ -6,5 +6,7 @@ export async function aleMele(req, res) {
 }
 
 export async function anuleaza(req, res) {
-  res.json(await rezervareService.anuleaza(req.utilizator.id, citesteId(req.params.id, 'rezervării')));
+  res.json(
+    await rezervareService.anuleaza(req.utilizator.id, citesteId(req.params.id, 'rezervării')),
+  );
 }

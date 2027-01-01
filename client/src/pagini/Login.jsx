@@ -32,16 +32,32 @@ export default function Login() {
 
       <label className="camp">
         Email
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          autoFocus
+        />
       </label>
       <label className="camp">
         Parolă
-        <input type="password" value={parola} onChange={(e) => setParola(e.target.value)} required />
+        <input
+          type="password"
+          value={parola}
+          onChange={(e) => setParola(e.target.value)}
+          required
+        />
       </label>
 
-      <button className="buton" disabled={seTrimite}>{seTrimite ? 'Se verifică…' : 'Intră în cont'}</button>
+      <button className="buton" disabled={seTrimite}>
+        {seTrimite ? 'Se verifică…' : 'Intră în cont'}
+      </button>
       <p className="secundar">
-        Nu ai cont? <Link to="/inregistrare" state={locatie.state}>Creează unul</Link>
+        Nu ai cont?{' '}
+        <Link to="/inregistrare" state={locatie.state}>
+          Creează unul
+        </Link>
       </p>
     </form>
   );

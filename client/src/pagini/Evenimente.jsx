@@ -23,16 +23,23 @@ export default function Evenimente() {
 
   useEffect(() => {
     if (!utilizator) return;
-    api.rezervarileMele().then(setRezervari).catch(() => setRezervari([]));
+    api
+      .rezervarileMele()
+      .then(setRezervari)
+      .catch(() => setRezervari([]));
   }, [utilizator, versiune]);
 
-  const rezervareActiva = (eveniment) => rezervari.find((r) => r.evenimentId === eveniment.id && r.status === 'Activa');
+  const rezervareActiva = (eveniment) =>
+    rezervari.find((r) => r.evenimentId === eveniment.id && r.status === 'Activa');
 
   async function rezerva(eveniment) {
     setSeTrimite(eveniment.id);
     try {
       await api.rezerva(eveniment.id);
-      setMesaj({ tip: 'succes', text: `Loc rezervat la „${eveniment.titluEveniment}”. Te așteptăm pe ${formatDataOra(eveniment.dataOra)}.` });
+      setMesaj({
+        tip: 'succes',
+        text: `Loc rezervat la „${eveniment.titluEveniment}”. Te așteptăm pe ${formatDataOra(eveniment.dataOra)}.`,
+      });
       setVersiune((v) => v + 1);
     } catch (err) {
       setMesaj({ tip: 'eroare', text: err.message });
@@ -91,17 +98,29 @@ export default function Evenimente() {
       )}
 
       <div className="file">
-        <button type="button" className={perioada === 'viitoare' ? 'active' : ''} onClick={() => setPerioada('viitoare')}>
+        <button
+          type="button"
+          className={perioada === 'viitoare' ? 'active' : ''}
+          onClick={() => setPerioada('viitoare')}
+        >
           Evenimente viitoare
         </button>
-        <button type="button" className={perioada === 'trecute' ? 'active' : ''} onClick={() => setPerioada('trecute')}>
+        <button
+          type="button"
+          className={perioada === 'trecute' ? 'active' : ''}
+          onClick={() => setPerioada('trecute')}
+        >
           Evenimente trecute
         </button>
       </div>
 
       {!evenimente && !mesaj && <p className="secundar">Se încarcă…</p>}
       {evenimente?.length === 0 && (
-        <p className="secundar">{perioada === 'viitoare' ? 'Niciun eveniment programat deocamdată.' : 'Niciun eveniment trecut.'}</p>
+        <p className="secundar">
+          {perioada === 'viitoare'
+            ? 'Niciun eveniment programat deocamdată.'
+            : 'Niciun eveniment trecut.'}
+        </p>
       )}
 
       <div className="lista-evenimente">
@@ -128,13 +147,19 @@ export default function Evenimente() {
                     Locuri libere: {e.locuriLibere} din {e.locuriDisponibile}
                   </span>
                   {!utilizator ? (
-                    <Link to="/login" state={{ dinPagina: '/evenimente' }}>Autentifică-te pentru a rezerva</Link>
+                    <Link to="/login" state={{ dinPagina: '/evenimente' }}>
+                      Autentifică-te pentru a rezerva
+                    </Link>
                   ) : rezervare ? (
                     <span className="eticheta eticheta-Activa">Ai un loc rezervat</span>
                   ) : e.locuriLibere === 0 ? (
                     <span className="eticheta eticheta-Indisponibil">Complet</span>
                   ) : (
-                    <button className="buton buton-mic" onClick={() => rezerva(e)} disabled={seTrimite === e.id}>
+                    <button
+                      className="buton buton-mic"
+                      onClick={() => rezerva(e)}
+                      disabled={seTrimite === e.id}
+                    >
                       {seTrimite === e.id ? 'Se rezervă…' : 'Rezervă un loc'}
                     </button>
                   )}

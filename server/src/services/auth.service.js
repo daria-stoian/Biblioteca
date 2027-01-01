@@ -30,7 +30,8 @@ export async function inregistrare({ numeComplet, email, parola }) {
   email = email?.trim().toLowerCase();
 
   if (!numeComplet) throw new AppError(400, 'Numele complet este obligatoriu.');
-  if (!email || !EMAIL_REGEX.test(email)) throw new AppError(400, 'Adresa de email nu este validă.');
+  if (!email || !EMAIL_REGEX.test(email))
+    throw new AppError(400, 'Adresa de email nu este validă.');
   if (!parola || parola.length < LUNGIME_MINIMA_PAROLA) {
     throw new AppError(400, `Parola trebuie să aibă cel puțin ${LUNGIME_MINIMA_PAROLA} caractere.`);
   }

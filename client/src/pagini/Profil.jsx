@@ -30,7 +30,12 @@ export default function Profil() {
   // Profilul nou ajunge si in pagina, si in antet
   function aplica(p) {
     setProfil(p);
-    actualizeazaUtilizator({ numeComplet: p.numeComplet, pozaProfil: p.pozaProfil, telefon: p.telefon, adresa: p.adresa });
+    actualizeazaUtilizator({
+      numeComplet: p.numeComplet,
+      pozaProfil: p.pozaProfil,
+      telefon: p.telefon,
+      adresa: p.adresa,
+    });
   }
 
   const schimba = (camp) => (e) => setDate({ ...date, [camp]: e.target.value });
@@ -82,7 +87,10 @@ export default function Profil() {
       return;
     }
     try {
-      await api.schimbaParola({ parolaCurenta: parole.parolaCurenta, parolaNoua: parole.parolaNoua });
+      await api.schimbaParola({
+        parolaCurenta: parole.parolaCurenta,
+        parolaNoua: parole.parolaNoua,
+      });
       setParole(golParola);
       setMesajParola({ tip: 'succes', text: 'Parola a fost schimbată.' });
     } catch (err) {
@@ -91,7 +99,11 @@ export default function Profil() {
   }
 
   if (!profil) {
-    return mesajDate ? <div className="mesaj mesaj-eroare">{mesajDate.text}</div> : <p className="secundar">Se încarcă…</p>;
+    return mesajDate ? (
+      <div className="mesaj mesaj-eroare">{mesajDate.text}</div>
+    ) : (
+      <p className="secundar">Se încarcă…</p>
+    );
   }
 
   return (
@@ -107,7 +119,12 @@ export default function Profil() {
           <div>
             <label className="buton buton-secundar buton-mic">
               {profil.pozaProfil ? 'Schimbă poza' : 'Adaugă o poză'}
-              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={alegePoza} hidden />
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={alegePoza}
+                hidden
+              />
             </label>{' '}
             {profil.pozaProfil && (
               <button type="button" className="buton-link" onClick={stergePoza}>
@@ -120,7 +137,12 @@ export default function Profil() {
 
         <label className="camp">
           Nume complet
-          <input value={date.numeComplet} onChange={schimba('numeComplet')} required maxLength={150} />
+          <input
+            value={date.numeComplet}
+            onChange={schimba('numeComplet')}
+            required
+            maxLength={150}
+          />
         </label>
         <label className="camp">
           Email
@@ -130,7 +152,13 @@ export default function Profil() {
         <div className="rand-campuri">
           <label className="camp">
             Telefon
-            <input type="tel" value={date.telefon} onChange={schimba('telefon')} maxLength={20} placeholder="0722 123 456" />
+            <input
+              type="tel"
+              value={date.telefon}
+              onChange={schimba('telefon')}
+              maxLength={20}
+              placeholder="0722 123 456"
+            />
           </label>
           <label className="camp">
             Adresă
@@ -138,7 +166,8 @@ export default function Profil() {
           </label>
         </div>
         <p className="secundar mic">
-          Cont {profil.rol === 'Administrator' ? 'de administrator' : 'de cititor'}, creat pe {formatData(profil.dataCreare)}
+          Cont {profil.rol === 'Administrator' ? 'de administrator' : 'de cititor'}, creat pe{' '}
+          {formatData(profil.dataCreare)}
         </p>
         <button className="buton" disabled={seSalveaza}>
           {seSalveaza ? 'Se salvează…' : 'Salvează'}
@@ -150,16 +179,37 @@ export default function Profil() {
         {mesajParola && <div className={`mesaj mesaj-${mesajParola.tip}`}>{mesajParola.text}</div>}
         <label className="camp">
           Parola curentă
-          <input type="password" value={parole.parolaCurenta} onChange={schimbaParolaCamp('parolaCurenta')} required autoComplete="current-password" />
+          <input
+            type="password"
+            value={parole.parolaCurenta}
+            onChange={schimbaParolaCamp('parolaCurenta')}
+            required
+            autoComplete="current-password"
+          />
         </label>
         <div className="rand-campuri">
           <label className="camp">
             Parola nouă
-            <input type="password" value={parole.parolaNoua} onChange={schimbaParolaCamp('parolaNoua')} required minLength={6} autoComplete="new-password" placeholder="minim 6 caractere" />
+            <input
+              type="password"
+              value={parole.parolaNoua}
+              onChange={schimbaParolaCamp('parolaNoua')}
+              required
+              minLength={6}
+              autoComplete="new-password"
+              placeholder="minim 6 caractere"
+            />
           </label>
           <label className="camp">
             Confirmă parola nouă
-            <input type="password" value={parole.confirmare} onChange={schimbaParolaCamp('confirmare')} required minLength={6} autoComplete="new-password" />
+            <input
+              type="password"
+              value={parole.confirmare}
+              onChange={schimbaParolaCamp('confirmare')}
+              required
+              minLength={6}
+              autoComplete="new-password"
+            />
           </label>
         </div>
         <button className="buton">Schimbă parola</button>
