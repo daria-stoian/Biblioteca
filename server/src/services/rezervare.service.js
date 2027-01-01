@@ -17,15 +17,24 @@ export async function rezerva(utilizatorId, evenimentId) {
   const rezervare = await inTranzactie(async (tx) => {
     const eveniment = await tx.eveniment.findUnique({ where: { id: evenimentId } });
     if (!eveniment) throw new AppError(404, 'Evenimentul nu a fost găsit.');
-    if (aTrecut(eveniment)) throw new AppError(409, 'Nu mai poți rezerva un loc la un eveniment trecut.');
-    const existenta = await tx.rezervareEveniment.findFirst({ where: { utilizatorId, evenimentId, status: 'Activa' } });
+    if (aTrecut(eveniment))
+      throw new AppError(409, 'Nu mai poți rezerva un loc la un eveniment trecut.');
+    const existenta = await tx.rezervareEveniment.findFirst({
+      where: { utilizatorId, evenimentId, status: 'Activa' },
+    });
     if (existenta) throw new AppError(409, 'Ai deja o rezervare activă la acest eveniment.');
     if (eveniment.locuriRezervate >= eveniment.locuriDisponibile) {
       throw new AppError(409, 'Ne pare rău, nu mai sunt locuri libere.');
     }
 
-    await tx.eveniment.update({ where: { id: evenimentId }, data: { locuriRezervate: { increment: 1 } } });
-    return tx.rezervareEveniment.create({ data: { utilizatorId, evenimentId }, include: { eveniment: true } });
+    await tx.eveniment.update({
+      where: { id: evenimentId },
+      data: { locuriRezervate: { increment: 1 } },
+    });
+    return tx.rezervareEveniment.create({
+      data: { utilizatorId, evenimentId },
+      include: { eveniment: true },
+    });
   });
   return descrieRezervare(rezervare);
 }
@@ -42,13 +51,20 @@ export async function rezervarileMele(utilizatorId) {
 // RF-17: anularea o poate face doar titularul rezervarii, inainte de eveniment
 export async function anuleaza(utilizatorId, rezervareId) {
   const rezervare = await inTranzactie(async (tx) => {
-    const r = await tx.rezervareEveniment.findUnique({ where: { id: rezervareId }, include: { eveniment: true } });
+    const r = await tx.rezervareEveniment.findUnique({
+      where: { id: rezervareId },
+      include: { eveniment: true },
+    });
     if (!r) throw new AppError(404, 'Rezervarea nu a fost găsită.');
-    if (r.utilizatorId !== utilizatorId) throw new AppError(403, 'Nu poți anula rezervarea altcuiva.');
+    if (r.utilizatorId !== utilizatorId)
+      throw new AppError(403, 'Nu poți anula rezervarea altcuiva.');
     if (r.status === 'Anulata') throw new AppError(409, 'Rezervarea a fost deja anulată.');
     if (aTrecut(r.eveniment)) throw new AppError(409, 'Evenimentul a avut deja loc.');
 
-    await tx.eveniment.update({ where: { id: r.evenimentId }, data: { locuriRezervate: { decrement: 1 } } });
+    await tx.eveniment.update({
+      where: { id: r.evenimentId },
+      data: { locuriRezervate: { decrement: 1 } },
+    });
     return tx.rezervareEveniment.update({
       where: { id: rezervareId },
       data: { status: 'Anulata' },

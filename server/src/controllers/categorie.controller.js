@@ -11,7 +11,12 @@ export async function adauga(req, res) {
 }
 
 export async function modifica(req, res) {
-  res.json(await categorieService.modificaCategorie(citesteId(req.params.id, 'categoriei'), req.body ?? {}));
+  res.json(
+    await categorieService.modificaCategorie(
+      citesteId(req.params.id, 'categoriei'),
+      req.body ?? {},
+    ),
+  );
 }
 
 export async function sterge(req, res) {

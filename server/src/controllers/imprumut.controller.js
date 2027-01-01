@@ -15,9 +15,13 @@ export async function toate(req, res) {
 }
 
 export async function returneaza(req, res) {
-  res.json(await imprumutService.returneaza(citesteId(req.params.id, 'împrumutului'), req.utilizator));
+  res.json(
+    await imprumutService.returneaza(citesteId(req.params.id, 'împrumutului'), req.utilizator),
+  );
 }
 
 export async function prelungeste(req, res) {
-  res.json(await imprumutService.prelungeste(citesteId(req.params.id, 'împrumutului'), req.utilizator));
+  res.json(
+    await imprumutService.prelungeste(citesteId(req.params.id, 'împrumutului'), req.utilizator),
+  );
 }

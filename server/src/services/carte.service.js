@@ -60,7 +60,11 @@ export async function recomandari() {
       take: NUMAR_RECOMANDARI,
     }),
     // Cele mai mari id-uri sunt cele mai noi
-    prisma.carte.findMany({ orderBy: { id: 'desc' }, take: NUMAR_RECOMANDARI, select: campuriLista }),
+    prisma.carte.findMany({
+      orderBy: { id: 'desc' },
+      take: NUMAR_RECOMANDARI,
+      select: campuriLista,
+    }),
   ]);
 
   // Datele cartilor din primele doua liste
@@ -74,7 +78,10 @@ export async function recomandari() {
       notaMedie: oZecimala(g._avg.nota),
       numarRecenzii: g._count.nota,
     })),
-    celeMaiImprumutate: imprumuturi.map((g) => ({ ...dupaId.get(g.carteId), numarImprumuturi: g._count.carteId })),
+    celeMaiImprumutate: imprumuturi.map((g) => ({
+      ...dupaId.get(g.carteId),
+      numarImprumuturi: g._count.carteId,
+    })),
     celeMaiNoi,
   };
 }
@@ -121,7 +128,10 @@ const DOSAR_COPERTI = new URL('../../public/coperti/', import.meta.url);
 // cele din proiect (public/coperti) si cele incarcate (uploads/coperti), servite toate la /coperti
 export async function copertiDisponibile() {
   const fisiere = [...(await readdir(DOSAR_COPERTI)), ...(await readdir(DOSAR_COPERTI_INCARCATE))];
-  return fisiere.filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort().map((f) => `/coperti/${f}`);
+  return fisiere
+    .filter((f) => /\.(png|jpe?g|webp)$/i.test(f))
+    .sort()
+    .map((f) => `/coperti/${f}`);
 }
 
 // Verifica si curata datele din formular; arunca 400 cu un mesaj clar la prima problema
@@ -129,7 +139,10 @@ async function dateCarte(corp) {
   const date = {
     titlu: text(corp.titlu, 'Titlul', { obligatoriu: true, max: 200 }),
     isbn: text(corp.isbn, 'ISBN-ul', { max: 20 }),
-    anPublicare: intreg(corp.anPublicare, 'Anul publicării', { min: 1000, max: new Date().getFullYear() + 1 }),
+    anPublicare: intreg(corp.anPublicare, 'Anul publicării', {
+      min: 1000,
+      max: new Date().getFullYear() + 1,
+    }),
     numarPagini: intreg(corp.numarPagini, 'Numărul de pagini', { min: 1, max: 20000 }),
     descriere: text(corp.descriere, 'Descrierea', { max: 2000 }),
     imagineCoperta: text(corp.imagineCoperta, 'Coperta', { max: 300 }),
@@ -170,14 +183,16 @@ export async function modificaCarte(id, corp) {
   const date = await dateCarte(corp);
   await verificaIsbnUnic(date.isbn, id);
   const carte = await prisma.carte.update({ where: { id }, data: date, select: campuriLista });
-  if (existenta.imagineCoperta !== date.imagineCoperta) await stergeCopertaNefolosita(existenta.imagineCoperta);
+  if (existenta.imagineCoperta !== date.imagineCoperta)
+    await stergeCopertaNefolosita(existenta.imagineCoperta);
   return carte;
 }
 
 // Marcarea rapida ca disponibila / indisponibila, fara formularul complet
 export async function schimbaStatus(id, status) {
   dinLista(status, 'Statusul', ['Disponibil', 'Indisponibil']);
-  if (!(await prisma.carte.findUnique({ where: { id } }))) throw new AppError(404, 'Cartea nu a fost găsită.');
+  if (!(await prisma.carte.findUnique({ where: { id } })))
+    throw new AppError(404, 'Cartea nu a fost găsită.');
   return prisma.carte.update({ where: { id }, data: { status }, select: campuriLista });
 }
 
@@ -267,7 +282,10 @@ export async function stergePdf(id) {
 
 // PDF-ul il poate citi doar cine are cartea imprumutata acum (si administratorul)
 export async function pdfPentruCitire(id, utilizator) {
-  const carte = await prisma.carte.findUnique({ where: { id }, select: { titlu: true, fisierPdf: true } });
+  const carte = await prisma.carte.findUnique({
+    where: { id },
+    select: { titlu: true, fisierPdf: true },
+  });
   if (!carte) throw new AppError(404, 'Cartea nu a fost găsită.');
   if (!carte.fisierPdf) throw new AppError(404, 'Această carte nu are versiune PDF.');
 

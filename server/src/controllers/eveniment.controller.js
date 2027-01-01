@@ -15,7 +15,9 @@ export async function adauga(req, res) {
 }
 
 export async function modifica(req, res) {
-  res.json(await evenimentService.modificaEveniment(citesteId(req.params.id, 'evenimentului'), req.body));
+  res.json(
+    await evenimentService.modificaEveniment(citesteId(req.params.id, 'evenimentului'), req.body),
+  );
 }
 
 export async function sterge(req, res) {
@@ -24,5 +26,9 @@ export async function sterge(req, res) {
 }
 
 export async function rezerva(req, res) {
-  res.status(201).json(await rezervareService.rezerva(req.utilizator.id, citesteId(req.params.id, 'evenimentului')));
+  res
+    .status(201)
+    .json(
+      await rezervareService.rezerva(req.utilizator.id, citesteId(req.params.id, 'evenimentului')),
+    );
 }

@@ -109,10 +109,13 @@ export const api = {
     coperti: () => cerere('/carti/coperti'),
     adaugaCarte: (date) => cerere('/carti', { metoda: 'POST', corp: date }),
     modificaCarte: (id, date) => cerere(`/carti/${id}`, { metoda: 'PUT', corp: date }),
-    schimbaStatus: (id, status) => cerere(`/carti/${id}/status`, { metoda: 'PATCH', corp: { status } }),
+    schimbaStatus: (id, status) =>
+      cerere(`/carti/${id}/status`, { metoda: 'PATCH', corp: { status } }),
     stergeCarte: (id) => cerere(`/carti/${id}`, { metoda: 'DELETE' }),
-    incarcaCoperta: (id, fisier) => cerere(`/carti/${id}/coperta`, { metoda: 'POST', corp: formular(fisier) }),
-    incarcaPdf: (id, fisier) => cerere(`/carti/${id}/pdf`, { metoda: 'POST', corp: formular(fisier) }),
+    incarcaCoperta: (id, fisier) =>
+      cerere(`/carti/${id}/coperta`, { metoda: 'POST', corp: formular(fisier) }),
+    incarcaPdf: (id, fisier) =>
+      cerere(`/carti/${id}/pdf`, { metoda: 'POST', corp: formular(fisier) }),
     stergePdf: (id) => cerere(`/carti/${id}/pdf`, { metoda: 'DELETE' }),
 
     adaugaAutor: (date) => cerere('/autori', { metoda: 'POST', corp: date }),
@@ -124,13 +127,14 @@ export const api = {
     stergeCategorie: (id) => cerere(`/categorii/${id}`, { metoda: 'DELETE' }),
 
     imprumuturiDeschise: () => cerere('/imprumuturi'),
-    
+
     adaugaEveniment: (date) => cerere('/evenimente', { metoda: 'POST', corp: date }),
     modificaEveniment: (id, date) => cerere(`/evenimente/${id}`, { metoda: 'PUT', corp: date }),
     stergeEveniment: (id) => cerere(`/evenimente/${id}`, { metoda: 'DELETE' }),
-    
+
     mesaje: (status) => cerere(`/contact${interogare({ status })}`),
-    statusMesaj: (id, status) => cerere(`/contact/${id}/status`, { metoda: 'PATCH', corp: { status } }),
+    statusMesaj: (id, status) =>
+      cerere(`/contact/${id}/status`, { metoda: 'PATCH', corp: { status } }),
     stergeMesaj: (id) => cerere(`/contact/${id}`, { metoda: 'DELETE' }),
   },
 };

@@ -62,7 +62,10 @@ export default function DetaliiCarte() {
     setMesaj(null);
     try {
       const imprumut = await api.imprumuta(carte.id);
-      setMesaj({ tip: 'succes', text: `Carte împrumutată! Termen de returnare: ${formatData(imprumut.dataScadenta)}.` });
+      setMesaj({
+        tip: 'succes',
+        text: `Carte împrumutată! Termen de returnare: ${formatData(imprumut.dataScadenta)}.`,
+      });
       setImprumutate((ids) => new Set(ids).add(carte.id));
     } catch (err) {
       // Regulile sunt verificate pe server
@@ -86,31 +89,49 @@ export default function DetaliiCarte() {
   if (!carte) return <p className="secundar">Se încarcă…</p>;
 
   const areRecenzie = carte.recenzii.some((r) => r.utilizator.id === utilizator?.id);
-  const poateSterge = (r) => r.utilizator.id === utilizator?.id || utilizator?.rol === 'Administrator';
+  const poateSterge = (r) =>
+    r.utilizator.id === utilizator?.id || utilizator?.rol === 'Administrator';
 
   return (
     <>
-      <p><Link to="/">← Înapoi la catalog</Link></p>
+      <p>
+        <Link to="/">← Înapoi la catalog</Link>
+      </p>
 
       <div className="detalii">
         <Coperta src={carte.imagineCoperta} titlu={carte.titlu} />
 
         <div>
           <h1>{carte.titlu}</h1>
-          <p className="secundar"><Link to={`/autori/${carte.autor.id}`}>{carte.autor.numeAutor}</Link></p>
+          <p className="secundar">
+            <Link to={`/autori/${carte.autor.id}`}>{carte.autor.numeAutor}</Link>
+          </p>
           <span className={`eticheta eticheta-${carte.status}`}>{textStatus[carte.status]}</span>
           {utilizator?.rol === 'Administrator' && (
-            <Link to={`/admin/carti/${carte.id}`} className="buton buton-secundar buton-mic" style={{ marginLeft: '0.75rem' }}>
+            <Link
+              to={`/admin/carti/${carte.id}`}
+              className="buton buton-secundar buton-mic"
+              style={{ marginLeft: '0.75rem' }}
+            >
               Editează
             </Link>
           )}
 
           <dl className="date-carte">
-            <dt>Categorie</dt><dd>{carte.categorie.numeCategorie}</dd>
-            <dt>An publicare</dt><dd>{carte.anPublicare}</dd>
-            <dt>Pagini</dt><dd>{carte.numarPagini}</dd>
-            <dt>Format</dt><dd>{carte.arePdf ? 'tipărit și PDF' : 'tipărit'}</dd>
-            {carte.isbn && (<><dt>ISBN</dt><dd>{carte.isbn}</dd></>)}
+            <dt>Categorie</dt>
+            <dd>{carte.categorie.numeCategorie}</dd>
+            <dt>An publicare</dt>
+            <dd>{carte.anPublicare}</dd>
+            <dt>Pagini</dt>
+            <dd>{carte.numarPagini}</dd>
+            <dt>Format</dt>
+            <dd>{carte.arePdf ? 'tipărit și PDF' : 'tipărit'}</dd>
+            {carte.isbn && (
+              <>
+                <dt>ISBN</dt>
+                <dd>{carte.isbn}</dd>
+              </>
+            )}
             <dt>Recenzii</dt>
             <dd>
               {carte.numarRecenzii === 0
@@ -130,7 +151,11 @@ export default function DetaliiCarte() {
 
           {utilizator ? (
             <div className="butoane-carte">
-              <button className="buton" onClick={imprumutaCartea} disabled={!carte.disponibila || seTrimite}>
+              <button
+                className="buton"
+                onClick={imprumutaCartea}
+                disabled={!carte.disponibila || seTrimite}
+              >
                 {seTrimite ? 'Se împrumută…' : 'Împrumută pentru 14 zile'}
               </button>
               {inLista !== null && (
@@ -138,12 +163,19 @@ export default function DetaliiCarte() {
                   {inLista ? '♥ Scoate din lista de dorințe' : '♡ Adaugă în lista de dorințe'}
                 </button>
               )}
-              {carte.arePdf && <ButonPdf carteId={carte.id} laEroare={(text) => setMesaj({ tip: 'eroare', text })} />}
+              {carte.arePdf && (
+                <ButonPdf
+                  carteId={carte.id}
+                  laEroare={(text) => setMesaj({ tip: 'eroare', text })}
+                />
+              )}
             </div>
           ) : (
             <p>
-              <Link to="/login" state={{ dinPagina: `/carti/${carte.id}` }}>Autentifică-te</Link> pentru a împrumuta
-              această carte.
+              <Link to="/login" state={{ dinPagina: `/carti/${carte.id}` }}>
+                Autentifică-te
+              </Link>{' '}
+              pentru a împrumuta această carte.
             </p>
           )}
         </div>
@@ -152,19 +184,22 @@ export default function DetaliiCarte() {
       <section className="card" style={{ marginTop: '2rem' }}>
         <h2>Recenzii</h2>
 
-        {utilizator && !areRecenzie && imprumutate && (
-          imprumutate.has(carte.id) ? (
+        {utilizator &&
+          !areRecenzie &&
+          imprumutate &&
+          (imprumutate.has(carte.id) ? (
             <FormularRecenzie carteId={carte.id} laPublicare={() => setVersiune((v) => v + 1)} />
           ) : (
             <p className="secundar">Poți scrie o recenzie după ce împrumuți această carte.</p>
-          )
-        )}
+          ))}
 
         {carte.recenzii.length === 0 && <p className="secundar">Nicio recenzie încă.</p>}
         {carte.recenzii.map((r) => (
           <div className="recenzie" key={r.id}>
             <div className="recenzie-antet">
-              <span className="stele" aria-label={`${r.nota} din 5`}>{stele(r.nota)}</span>
+              <span className="stele" aria-label={`${r.nota} din 5`}>
+                {stele(r.nota)}
+              </span>
               <strong>{r.utilizator.numeComplet}</strong>
               <span className="secundar">· {formatData(r.dataPostare)}</span>
               {poateSterge(r) && (

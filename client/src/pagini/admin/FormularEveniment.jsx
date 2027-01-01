@@ -48,9 +48,16 @@ export default function FormularEveniment() {
     // Serverul primeste data cu fusul orar inclus (ISO), ca ora sa nu se schimbe pe drum
     const corp = { ...date, dataOra: date.dataOra ? new Date(date.dataOra).toISOString() : '' };
     try {
-      const salvat = esteEditare ? await api.admin.modificaEveniment(id, corp) : await api.admin.adaugaEveniment(corp);
+      const salvat = esteEditare
+        ? await api.admin.modificaEveniment(id, corp)
+        : await api.admin.adaugaEveniment(corp);
       navigheaza('/admin/evenimente', {
-        state: { mesaj: { tip: 'succes', text: `„${salvat.titluEveniment}” a fost ${esteEditare ? 'modificat' : 'adăugat'}.` } },
+        state: {
+          mesaj: {
+            tip: 'succes',
+            text: `„${salvat.titluEveniment}” a fost ${esteEditare ? 'modificat' : 'adăugat'}.`,
+          },
+        },
       });
     } catch (err) {
       setEroare(err.message);
@@ -58,7 +65,12 @@ export default function FormularEveniment() {
     }
   }
 
-  if (!incarcat) return eroare ? <div className="mesaj mesaj-eroare">{eroare}</div> : <p className="secundar">Se încarcă…</p>;
+  if (!incarcat)
+    return eroare ? (
+      <div className="mesaj mesaj-eroare">{eroare}</div>
+    ) : (
+      <p className="secundar">Se încarcă…</p>
+    );
 
   return (
     <form className="card formular-lat" onSubmit={salveaza}>
@@ -67,31 +79,61 @@ export default function FormularEveniment() {
 
       <label className="camp">
         Titlu *
-        <input value={date.titluEveniment} onChange={schimba('titluEveniment')} required maxLength={200} />
+        <input
+          value={date.titluEveniment}
+          onChange={schimba('titluEveniment')}
+          required
+          maxLength={200}
+        />
       </label>
       <div className="rand-campuri">
         <label className="camp">
           Data și ora *
-          <input type="datetime-local" value={date.dataOra} onChange={schimba('dataOra')} required />
+          <input
+            type="datetime-local"
+            value={date.dataOra}
+            onChange={schimba('dataOra')}
+            required
+          />
         </label>
         <label className="camp">
           Locație
-          <input value={date.locatie} onChange={schimba('locatie')} maxLength={200} placeholder="Sala de lectură" />
+          <input
+            value={date.locatie}
+            onChange={schimba('locatie')}
+            maxLength={200}
+            placeholder="Sala de lectură"
+          />
         </label>
         <label className="camp">
           Număr de locuri *
-          <input type="number" min={Math.max(1, rezervate)} value={date.locuriDisponibile} onChange={schimba('locuriDisponibile')} required />
+          <input
+            type="number"
+            min={Math.max(1, rezervate)}
+            value={date.locuriDisponibile}
+            onChange={schimba('locuriDisponibile')}
+            required
+          />
           {rezervate > 0 && <span className="secundar mic">Rezervate deja: {rezervate}</span>}
         </label>
       </div>
       <label className="camp">
         Descriere
-        <textarea value={date.descriere} onChange={schimba('descriere')} rows={4} maxLength={2000} />
+        <textarea
+          value={date.descriere}
+          onChange={schimba('descriere')}
+          rows={4}
+          maxLength={2000}
+        />
       </label>
 
       <div className="actiuni-rand">
-        <Link to="/admin/evenimente" className="buton buton-secundar">Renunță</Link>
-        <button className="buton" disabled={seSalveaza}>{seSalveaza ? 'Se salvează…' : 'Salvează'}</button>
+        <Link to="/admin/evenimente" className="buton buton-secundar">
+          Renunță
+        </Link>
+        <button className="buton" disabled={seSalveaza}>
+          {seSalveaza ? 'Se salvează…' : 'Salvează'}
+        </button>
       </div>
     </form>
   );

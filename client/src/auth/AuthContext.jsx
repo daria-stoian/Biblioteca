@@ -36,7 +36,10 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Dupa modificarea profiluluiantetul si celelalte pagini primesc numele si poza
-  const actualizeazaUtilizator = useCallback((date) => setUtilizator((u) => ({ ...u, ...date })), []);
+  const actualizeazaUtilizator = useCallback(
+    (date) => setUtilizator((u) => ({ ...u, ...date })),
+    [],
+  );
 
   const valoare = useMemo(
     () => ({ utilizator, incarcare, autentificare, inregistrare, iesire, actualizeazaUtilizator }),

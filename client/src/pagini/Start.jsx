@@ -27,8 +27,14 @@ export default function Start() {
   const [eroare, setEroare] = useState('');
 
   useEffect(() => {
-    api.categorii().then(setCategorii).catch(() => setCategorii([]));
-    api.recomandari().then(setRecomandari).catch((err) => setEroare(err.message));
+    api
+      .categorii()
+      .then(setCategorii)
+      .catch(() => setCategorii([]));
+    api
+      .recomandari()
+      .then(setRecomandari)
+      .catch((err) => setEroare(err.message));
   }, []);
 
   function cauta(e) {
@@ -41,9 +47,16 @@ export default function Start() {
     <>
       <section className="erou">
         <h1>Bine ai venit la BiblioWeb</h1>
-        <p>Caută cărți, împrumută-le online pentru 14 zile și citește versiunea PDF cât timp le ai.</p>
+        <p>
+          Caută cărți, împrumută-le online pentru 14 zile și citește versiunea PDF cât timp le ai.
+        </p>
         <form className="filtre" onSubmit={cauta} role="search">
-          <input type="search" placeholder="Caută după titlu…" value={text} onChange={(e) => setText(e.target.value)} />
+          <input
+            type="search"
+            placeholder="Caută după titlu…"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
           <button className="buton">Caută</button>
         </form>
         {categorii.length > 0 && (

@@ -46,8 +46,12 @@ export default function MeniuCont() {
       >
         <Avatar utilizator={utilizator} marime={24} />
         {utilizator.numeComplet}
-        {utilizator.rol === 'Administrator' && <span className="eticheta eticheta-admin">admin</span>}
-        <span className="sageata" aria-hidden="true">▾</span>
+        {utilizator.rol === 'Administrator' && (
+          <span className="eticheta eticheta-admin">admin</span>
+        )}
+        <span className="sageata" aria-hidden="true">
+          ▾
+        </span>
       </button>
 
       {deschis && (

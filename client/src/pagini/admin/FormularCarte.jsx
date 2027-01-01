@@ -33,12 +33,20 @@ export default function FormularCarte() {
   const [arePdf, setArePdf] = useState(false);
 
   // Previzualizarea imaginii alese, inainte de incarcare; adresa temporara se elibereaza la schimbare
-  const copertaNoua = useMemo(() => (fisiere.coperta ? URL.createObjectURL(fisiere.coperta) : null), [fisiere.coperta]);
+  const copertaNoua = useMemo(
+    () => (fisiere.coperta ? URL.createObjectURL(fisiere.coperta) : null),
+    [fisiere.coperta],
+  );
   useEffect(() => () => copertaNoua && URL.revokeObjectURL(copertaNoua), [copertaNoua]);
 
   // Listele pentru campurile de selectie si, la editare, datele cartii
   useEffect(() => {
-    Promise.all([api.autori(), api.categorii(), api.admin.coperti(), esteEditare ? api.carte(id) : null])
+    Promise.all([
+      api.autori(),
+      api.categorii(),
+      api.admin.coperti(),
+      esteEditare ? api.carte(id) : null,
+    ])
       .then(([autori, categorii, coperti, carte]) => {
         setOptiuni({ autori, categorii, coperti });
         if (carte) {
@@ -95,7 +103,9 @@ export default function FormularCarte() {
     // 1. Datele cartii (validarea completa se face pe server)
     let salvata;
     try {
-      salvata = esteEditare ? await api.admin.modificaCarte(id, date) : await api.admin.adaugaCarte(date);
+      salvata = esteEditare
+        ? await api.admin.modificaCarte(id, date)
+        : await api.admin.adaugaCarte(date);
     } catch (err) {
       arataEroarea(err.message);
       setSeSalveaza(false);
@@ -111,16 +121,27 @@ export default function FormularCarte() {
       setSeSalveaza(false);
       arataEroarea(text);
       // O carte noua exista deja: continuarea (alt fisier, Salveaza din nou) se face ca editare
-      if (!esteEditare) navigheaza(`/admin/carti/${salvata.id}`, { replace: true, state: { eroare: text } });
+      if (!esteEditare)
+        navigheaza(`/admin/carti/${salvata.id}`, { replace: true, state: { eroare: text } });
       return;
     }
 
     navigheaza('/admin', {
-      state: { mesaj: { tip: 'succes', text: `„${salvata.titlu}” a fost ${esteEditare ? 'modificată' : 'adăugată'}.` } },
+      state: {
+        mesaj: {
+          tip: 'succes',
+          text: `„${salvata.titlu}” a fost ${esteEditare ? 'modificată' : 'adăugată'}.`,
+        },
+      },
     });
   }
 
-  if (!optiuni) return eroare ? <div className="mesaj mesaj-eroare">{eroare}</div> : <p className="secundar">Se încarcă…</p>;
+  if (!optiuni)
+    return eroare ? (
+      <div className="mesaj mesaj-eroare">{eroare}</div>
+    ) : (
+      <p className="secundar">Se încarcă…</p>
+    );
 
   return (
     <form className="card formular-lat" onSubmit={salveaza}>
@@ -138,25 +159,44 @@ export default function FormularCarte() {
               Autor *
               <select value={date.autorId} onChange={schimba('autorId')} required>
                 <option value="">Alege…</option>
-                {optiuni.autori.map((a) => <option key={a.id} value={a.id}>{a.numeAutor}</option>)}
+                {optiuni.autori.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.numeAutor}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="camp">
               Categorie *
               <select value={date.categorieId} onChange={schimba('categorieId')} required>
                 <option value="">Alege…</option>
-                {optiuni.categorii.map((c) => <option key={c.id} value={c.id}>{c.numeCategorie}</option>)}
+                {optiuni.categorii.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.numeCategorie}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
           <div className="rand-campuri">
             <label className="camp">
               An publicare *
-              <input type="number" value={date.anPublicare} onChange={schimba('anPublicare')} required />
+              <input
+                type="number"
+                value={date.anPublicare}
+                onChange={schimba('anPublicare')}
+                required
+              />
             </label>
             <label className="camp">
               Număr pagini *
-              <input type="number" min={1} value={date.numarPagini} onChange={schimba('numarPagini')} required />
+              <input
+                type="number"
+                min={1}
+                value={date.numarPagini}
+                onChange={schimba('numarPagini')}
+                required
+              />
             </label>
             <label className="camp">
               ISBN
@@ -165,14 +205,27 @@ export default function FormularCarte() {
           </div>
           <label className="camp">
             Descriere
-            <textarea rows={4} value={date.descriere} onChange={schimba('descriere')} maxLength={2000} />
+            <textarea
+              rows={4}
+              value={date.descriere}
+              onChange={schimba('descriere')}
+              maxLength={2000}
+            />
           </label>
           <div className="rand-campuri">
             <label className="camp">
               Copertă existentă
-              <select value={date.imagineCoperta} onChange={schimba('imagineCoperta')} disabled={Boolean(fisiere.coperta)}>
+              <select
+                value={date.imagineCoperta}
+                onChange={schimba('imagineCoperta')}
+                disabled={Boolean(fisiere.coperta)}
+              >
                 <option value="">Fără copertă</option>
-                {optiuni.coperti.map((c) => <option key={c} value={c}>{c.replace('/coperti/', '')}</option>)}
+                {optiuni.coperti.map((c) => (
+                  <option key={c} value={c}>
+                    {c.replace('/coperti/', '')}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="camp">
@@ -186,7 +239,11 @@ export default function FormularCarte() {
           <div className="rand-campuri">
             <label className="camp">
               sau încarcă o copertă nouă
-              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={alegeFisier('coperta')} />
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={alegeFisier('coperta')}
+              />
               <span className="secundar mic">PNG, JPG sau WEBP, cel mult 5 MB</span>
             </label>
             <label className="camp">
@@ -206,7 +263,11 @@ export default function FormularCarte() {
 
         <div className="previzualizare">
           {copertaNoua || date.imagineCoperta ? (
-            <img className="coperta" src={copertaNoua || date.imagineCoperta} alt="Previzualizare copertă" />
+            <img
+              className="coperta"
+              src={copertaNoua || date.imagineCoperta}
+              alt="Previzualizare copertă"
+            />
           ) : (
             <div className="coperta" />
           )}
@@ -214,8 +275,12 @@ export default function FormularCarte() {
       </div>
 
       <div className="actiuni-rand">
-        <button className="buton" disabled={seSalveaza}>{seSalveaza ? 'Se salvează…' : 'Salvează'}</button>
-        <Link to="/admin" className="buton buton-secundar">Renunță</Link>
+        <button className="buton" disabled={seSalveaza}>
+          {seSalveaza ? 'Se salvează…' : 'Salvează'}
+        </button>
+        <Link to="/admin" className="buton buton-secundar">
+          Renunță
+        </Link>
       </div>
     </form>
   );

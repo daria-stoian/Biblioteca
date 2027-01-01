@@ -37,16 +37,23 @@ export async function modificaProfil(id, corp) {
     adresa: text(corp?.adresa, 'Adresa', { max: 250 }),
   };
   if (date.telefon && !TELEFON_REGEX.test(date.telefon)) {
-    throw new AppError(400, 'Telefonul poate conține doar cifre, spații, paranteze, cratime și + la început.');
+    throw new AppError(
+      400,
+      'Telefonul poate conține doar cifre, spații, paranteze, cratime și + la început.',
+    );
   }
   return prisma.utilizator.update({ where: { id }, data: date, select: campuriProfil });
 }
 
 export async function schimbaParola(id, corp) {
   const { parolaCurenta, parolaNoua } = corp ?? {};
-  if (!parolaCurenta || !parolaNoua) throw new AppError(400, 'Completează parola curentă și parola nouă.');
+  if (!parolaCurenta || !parolaNoua)
+    throw new AppError(400, 'Completează parola curentă și parola nouă.');
   if (parolaNoua.length < LUNGIME_MINIMA_PAROLA) {
-    throw new AppError(400, `Parola nouă trebuie să aibă cel puțin ${LUNGIME_MINIMA_PAROLA} caractere.`);
+    throw new AppError(
+      400,
+      `Parola nouă trebuie să aibă cel puțin ${LUNGIME_MINIMA_PAROLA} caractere.`,
+    );
   }
 
   const utilizator = await prisma.utilizator.findUnique({ where: { id } });
@@ -80,7 +87,10 @@ export async function seteazaPoza(id, fisier) {
     await rename(fisier.path, path.join(DOSAR_POZE, nume));
   }
 
-  const { pozaProfil: veche } = await prisma.utilizator.findUnique({ where: { id }, select: { pozaProfil: true } });
+  const { pozaProfil: veche } = await prisma.utilizator.findUnique({
+    where: { id },
+    select: { pozaProfil: true },
+  });
   const utilizator = await prisma.utilizator.update({
     where: { id },
     data: { pozaProfil: `/poze-profil/${nume}` },
@@ -91,8 +101,15 @@ export async function seteazaPoza(id, fisier) {
 }
 
 export async function stergePoza(id) {
-  const { pozaProfil } = await prisma.utilizator.findUnique({ where: { id }, select: { pozaProfil: true } });
-  const utilizator = await prisma.utilizator.update({ where: { id }, data: { pozaProfil: null }, select: campuriProfil });
+  const { pozaProfil } = await prisma.utilizator.findUnique({
+    where: { id },
+    select: { pozaProfil: true },
+  });
+  const utilizator = await prisma.utilizator.update({
+    where: { id },
+    data: { pozaProfil: null },
+    select: campuriProfil,
+  });
   if (pozaProfil) await stergeFisier(caleaPozei(pozaProfil));
   return utilizator;
 }

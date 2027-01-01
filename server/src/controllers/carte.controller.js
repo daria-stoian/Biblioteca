@@ -58,7 +58,10 @@ export async function stergePdf(req, res) {
 
 // PDF-ul se deschide in browser (inline), nu se descarca automat
 export async function citestePdf(req, res) {
-  const { cale, titlu } = await carteService.pdfPentruCitire(citesteId(req.params.id, 'cărții'), req.utilizator);
+  const { cale, titlu } = await carteService.pdfPentruCitire(
+    citesteId(req.params.id, 'cărții'),
+    req.utilizator,
+  );
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(titlu)}.pdf`);
   res.setHeader('Cache-Control', 'private, no-store');

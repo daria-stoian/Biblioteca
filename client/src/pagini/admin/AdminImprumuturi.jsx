@@ -17,7 +17,12 @@ export default function AdminImprumuturi() {
 
   async function returneaza(i) {
     const taxa = i.taxaEstimata > 0 ? ` Taxa de întârziere: ${formatLei(i.taxaEstimata)}.` : '';
-    if (!window.confirm(`Înregistrezi returnarea „${i.carte.titlu}” de la ${i.utilizator.numeComplet}?${taxa}`)) return;
+    if (
+      !window.confirm(
+        `Înregistrezi returnarea „${i.carte.titlu}” de la ${i.utilizator.numeComplet}?${taxa}`,
+      )
+    )
+      return;
     try {
       await api.returneaza(i.id);
       setMesaj({ tip: 'succes', text: `Returnare înregistrată: „${i.carte.titlu}”.${taxa}` });
@@ -28,7 +33,11 @@ export default function AdminImprumuturi() {
   }
 
   if (!imprumuturi) {
-    return mesaj ? <div className="mesaj mesaj-eroare">{mesaj.text}</div> : <p className="secundar">Se încarcă…</p>;
+    return mesaj ? (
+      <div className="mesaj mesaj-eroare">{mesaj.text}</div>
+    ) : (
+      <p className="secundar">Se încarcă…</p>
+    );
   }
 
   const intarziate = imprumuturi.filter((i) => i.status === 'Intarziat').length;
@@ -63,13 +72,19 @@ export default function AdminImprumuturi() {
                 <td>{i.carte.titlu}</td>
                 <td>{formatData(i.dataImprumut)}</td>
                 <td>{formatData(i.dataScadenta)}</td>
-                <td><span className={`eticheta eticheta-${i.status}`}>{textStatus[i.status]}</span></td>
-                <td className={i.taxaEstimata > 0 ? 'taxa' : ''}>{i.taxaEstimata > 0 ? formatLei(i.taxaEstimata) : '–'}</td>
                 <td>
-                    <div className="actiuni-rand">
-                  <button className="buton buton-mic" onClick={() => returneaza(i)}>Returnare</button>
-                </div>
-                  </td>
+                  <span className={`eticheta eticheta-${i.status}`}>{textStatus[i.status]}</span>
+                </td>
+                <td className={i.taxaEstimata > 0 ? 'taxa' : ''}>
+                  {i.taxaEstimata > 0 ? formatLei(i.taxaEstimata) : '–'}
+                </td>
+                <td>
+                  <div className="actiuni-rand">
+                    <button className="buton buton-mic" onClick={() => returneaza(i)}>
+                      Returnare
+                    </button>
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>

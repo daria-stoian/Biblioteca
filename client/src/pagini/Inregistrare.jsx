@@ -42,12 +42,23 @@ export default function Inregistrare() {
       </label>
       <label className="camp">
         Parolă <span className="secundar">(minim 6 caractere)</span>
-        <input type="password" value={date.parola} onChange={schimba('parola')} required minLength={6} />
+        <input
+          type="password"
+          value={date.parola}
+          onChange={schimba('parola')}
+          required
+          minLength={6}
+        />
       </label>
 
-      <button className="buton" disabled={seTrimite}>{seTrimite ? 'Se creează…' : 'Creează contul'}</button>
+      <button className="buton" disabled={seTrimite}>
+        {seTrimite ? 'Se creează…' : 'Creează contul'}
+      </button>
       <p className="secundar">
-        Ai deja cont? <Link to="/login" state={locatie.state}>Autentifică-te</Link>
+        Ai deja cont?{' '}
+        <Link to="/login" state={locatie.state}>
+          Autentifică-te
+        </Link>
       </p>
     </form>
   );

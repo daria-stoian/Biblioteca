@@ -34,11 +34,17 @@ export default function AdminEvenimente() {
   return (
     <>
       <div className="bara-actiuni">
-        <select value={perioada} onChange={(e) => setPerioada(e.target.value)} aria-label="Perioada">
+        <select
+          value={perioada}
+          onChange={(e) => setPerioada(e.target.value)}
+          aria-label="Perioada"
+        >
           <option value="viitoare">Evenimente viitoare</option>
           <option value="trecute">Evenimente trecute</option>
         </select>
-        <Link to="/admin/evenimente/nou" className="buton">+ Adaugă eveniment</Link>
+        <Link to="/admin/evenimente/nou" className="buton">
+          + Adaugă eveniment
+        </Link>
       </div>
 
       {mesaj && <div className={`mesaj mesaj-${mesaj.tip}`}>{mesaj.text}</div>}
@@ -66,8 +72,15 @@ export default function AdminEvenimente() {
                 </td>
                 <td>
                   <div className="actiuni-rand">
-                    <Link to={`/admin/evenimente/${e.id}`} className="buton buton-secundar buton-mic">Editează</Link>
-                    <button className="buton buton-pericol buton-mic" onClick={() => sterge(e)}>Șterge</button>
+                    <Link
+                      to={`/admin/evenimente/${e.id}`}
+                      className="buton buton-secundar buton-mic"
+                    >
+                      Editează
+                    </Link>
+                    <button className="buton buton-pericol buton-mic" onClick={() => sterge(e)}>
+                      Șterge
+                    </button>
                   </div>
                 </td>
               </tr>

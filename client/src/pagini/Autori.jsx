@@ -29,7 +29,12 @@ export default function Autori() {
     <>
       <h1>Autori</h1>
       <form className="filtre" onSubmit={cauta} role="search">
-        <input type="search" placeholder="Caută după nume…" value={text} onChange={(e) => setText(e.target.value)} />
+        <input
+          type="search"
+          placeholder="Caută după nume…"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
         <button className="buton">Caută</button>
       </form>
 

@@ -22,11 +22,18 @@ export async function adaugaRecenzie(utilizatorId, corp) {
   }
 
   // Recenzia o poate scrie doar cine a avut cartea: a imprumutat-o cel putin o data
-  const imprumut = await prisma.imprumut.findFirst({ where: { carteId, utilizatorId }, select: { id: true } });
-  if (!imprumut) throw new AppError(403, 'Poți scrie o recenzie doar pentru o carte pe care ai împrumutat-o.');
+  const imprumut = await prisma.imprumut.findFirst({
+    where: { carteId, utilizatorId },
+    select: { id: true },
+  });
+  if (!imprumut)
+    throw new AppError(403, 'Poți scrie o recenzie doar pentru o carte pe care ai împrumutat-o.');
 
   // Cel mult o recenzie pentru fiecare carte (garantat si de @@unique in baza de date)
-  const existenta = await prisma.recenzie.findFirst({ where: { carteId, utilizatorId }, select: { id: true } });
+  const existenta = await prisma.recenzie.findFirst({
+    where: { carteId, utilizatorId },
+    select: { id: true },
+  });
   if (existenta) throw new AppError(409, 'Ai publicat deja o recenzie pentru această carte.');
 
   return prisma.recenzie.create({
@@ -37,7 +44,10 @@ export async function adaugaRecenzie(utilizatorId, corp) {
 
 // Recenzia o poate sterge autorul ei; administratorul poate sterge orice recenzie (moderare)
 export async function stergeRecenzie(id, utilizator) {
-  const recenzie = await prisma.recenzie.findUnique({ where: { id }, select: { utilizatorId: true } });
+  const recenzie = await prisma.recenzie.findUnique({
+    where: { id },
+    select: { utilizatorId: true },
+  });
   if (!recenzie) throw new AppError(404, 'Recenzia nu a fost găsită.');
   if (recenzie.utilizatorId !== utilizator.id && utilizator.rol !== 'Administrator') {
     throw new AppError(403, 'Poți șterge doar recenziile tale.');

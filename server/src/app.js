@@ -20,7 +20,11 @@ app.use('/coperti', express.static(fileURLToPath(new URL('../uploads/coperti', i
 // Pozele de profil (RF-08)
 app.use('/poze-profil', express.static(fileURLToPath(new URL('../uploads/poze', import.meta.url))));
 
-app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, { swaggerOptions: { persistAuthorization: true } }));
+app.use(
+  '/api/docs',
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, { swaggerOptions: { persistAuthorization: true } }),
+);
 app.use('/api', routes);
 
 app.use(notFound);

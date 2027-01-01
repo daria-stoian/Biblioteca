@@ -1,7 +1,13 @@
 import { Router } from 'express';
 import { autentificare } from '../middleware/auth.js';
 import { primestePoza } from '../middleware/incarcare.js';
-import { citeste, modifica, schimbaParola, incarcaPoza, stergePoza } from '../controllers/profil.controller.js';
+import {
+  citeste,
+  modifica,
+  schimbaParola,
+  incarcaPoza,
+  stergePoza,
+} from '../controllers/profil.controller.js';
 
 const router = Router();
 

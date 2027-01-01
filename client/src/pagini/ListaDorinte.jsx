@@ -33,14 +33,15 @@ export default function ListaDorinte() {
         !eroare && <p className="secundar">Se încarcă…</p>
       ) : carti.length === 0 ? (
         <p className="secundar">
-          Lista e goală. În pagina unei cărți, apasă „Adaugă în lista de dorințe”. <Link to="/">Mergi la catalog</Link>
+          Lista e goală. În pagina unei cărți, apasă „Adaugă în lista de dorințe”.{' '}
+          <Link to="/">Mergi la catalog</Link>
         </p>
       ) : (
         <div className="grila">
           {carti.map((carte) => (
             <div className="element-lista" key={carte.id}>
               <CarteCoperta carte={carte} />
-                            <button
+              <button
                 type="button"
                 className="buton-scoate"
                 onClick={() => elimina(carte)}
@@ -48,7 +49,7 @@ export default function ListaDorinte() {
                 aria-label={`Scoate „${carte.titlu}” din lista de dorințe`}
               >
                 ✕
-              </button> 
+              </button>
             </div>
           ))}
         </div>

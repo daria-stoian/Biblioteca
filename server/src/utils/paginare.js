@@ -3,7 +3,10 @@ const LIMITA_MAXIMA = 50;
 
 export function citestePaginare(query) {
   const pagina = Math.max(1, parseInt(query.pagina, 10) || 1);
-  const limita = Math.min(LIMITA_MAXIMA, Math.max(1, parseInt(query.limita, 10) || LIMITA_IMPLICITA));
+  const limita = Math.min(
+    LIMITA_MAXIMA,
+    Math.max(1, parseInt(query.limita, 10) || LIMITA_IMPLICITA),
+  );
   return { pagina, limita, skip: (pagina - 1) * limita, take: limita };
 }
 
