@@ -42,3 +42,12 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run build
+
+  docker:
+    name: Docker (construirea imaginilor)
+    runs-on: ubuntu-latest
+    needs: [server, client]
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t biblioweb-server ./server
+      - run: docker build -t biblioweb-client ./client
