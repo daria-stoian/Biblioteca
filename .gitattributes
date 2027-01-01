@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Scripturile Windows trebuie sa aiba mereu sfarsit de rand CRLF
+*.bat text eol=crlf
